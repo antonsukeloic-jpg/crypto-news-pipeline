@@ -1,0 +1,38 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured (last 8)
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+TypeError: 'int' object is not subscriptable
+== n8n runs 5HU last 30h
+('2026-11-28 08:40:11.366', 'error', 'cli')
+5hu ok runs: (8,)
+== watcher errors
+]: [10:23:19] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":445310130,"error":""},{"network":"youtube","ok":true,"plannerUrl":"","id":4453
+]: [16:23:29] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":445585888,"error":""},{"network":"instagram","ok":true,"plannerUrl":"","id":44
+]: [16:23:39] carousel publish response: {"ok":true,"posts":[{"network":"tiktok (slideshow, our music)","ok":true,"plannerUrl":"","id":445586048,"error":""},{"network":"facebook","o
+]: [21:23:27] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":445833728,"error":""},{"network":"youtube","ok":true,"plannerUrl":"","id":4458
+]: [06:23:41] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":446137884,"error":""},{"network":"instagram","ok":true,"plannerUrl":"","id":44
+]: [06:23:51] carousel publish response: {"ok":true,"posts":[{"network":"tiktok (photo carousel, TikTok music)","ok":true,"plannerUrl":"","id":446137958,"error":""},{"network":"face
+== ig health
+{"lastRestrictedAt":"2026-11-25T09:53:00Z","carefulDays":14}
+
+== growth log
+{"at": "2026-11-29T04:40:29.745Z", "judged": 13, "data": {"instagram": 19, "tiktok": 38, "youtube": 14, "facebook": 23}, "baseline": {"posts": 13, "igSkip": 81.8, "igWatchPct": 10.33, "igEngPer1k": 8.47, "ttViews": 239, "ytViewSec": 2.203967213114754, "fbWatchSec": 2.902}, "reviewed": ["Nº14 better", "Nº15 average"], "lessons": 8, "observations": ["Ep14 set a new best igWatchPct of 29.61% (baseline 10.33%) and igSkip 62.6% with a tactile-action hook on a 19s video — the strongest Instagram retention in the entire dataset.", "Ep15 achieved igSkip 62.1%, matching ep14's level, confirming that ≤19s videos with a named subject hold skip rate below 65%; both ep14 and ep15 are the two best igSkip posts ever recorded.", "Every post at ≤19s (ep5, ep13, ep14, ep15, ep16, ep18) has igSkip ≤80%; the pattern now holds across six posts with no exceptions.", "TikTok views for ep14 (206) and ep15 (239)
+== reviews
+13
+10 worse igSkip 85.2% is above baseline 83.2% and igWatchPct 7.63% is well below baseline 9.49%; at 33s it is the longest video recorded; TikTok views (249) an
+11 worse igSkip 90% is the highest (worst) recorded, well above baseline 83.2%; igWatchPct 9.49% matches baseline exactly but is dragged down by only 11 Instag
+12 worse igSkip 94.7% is the worst ever recorded (baseline 83.2%) and igWatchPct 5.77% is the lowest in the dataset; TikTok views (227) are below baseline (241
+13 average igSkip 80% is below baseline 83.2% and igWatchPct 10.33% is just above baseline 9.49%; TikTok views (250) and fbWatchSec (3.809s) are both above basel
+14 better igSkip 62.6% is the second-lowest ever recorded (baseline 81.8%) and igWatchPct 29.61% is the highest in the entire dataset; YouTube avgViewSec 4.83s 
+15 average igSkip 62.1% matches ep14's best-in-dataset level and igWatchPct 16.88% is above baseline 10.33%, but TikTok views (239) are at baseline and Facebook 
+== lessons
+- Keep videos ≤19s; every post at 19s or under has igSkip ≤80%, while every post ≥25s without a recognisable brand name has igSkip ≥83%.
+- Avoid hooks without a named subject, brand, or concrete visual/tactile tension — vague cultural references, poetic openers.
+- A hook describing a specific physical action or tactile detail on a named garment at ≤19s produces the strongest Instagram retention.
+- A hook naming a recognisable brand AND a specific high-status place in one sentence improves Instagram and Facebook retention even at 25s length.
+- Naming an unknown designer in the hook does not improve retention; a named but unknown subject without a concrete visual tension produces the worst skip rates r
+- A recognisable collab or brand name in the title can lift TikTok distribution without improving Instagram retention — the two signals are partly independent.
+- No saves or shares have been recorded on any post; comments are almost always 0–1 — engagement beyond initial view is not yet a usable signal.
+- TikTok views have ranged 200–273 since ep6; treat TikTok views as a floor signal, not a differentiator, until a post clearly breaks above 350.
+22 26 ab
