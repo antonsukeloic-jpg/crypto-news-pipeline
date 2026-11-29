@@ -1,0 +1,42 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+9734490
+1 3366.8 M | Morpho Blue | Lending | 7d 0.1 | Morpho | parent#morpho
+2 1109.8 M | Steakhouse Financial | Risk Curators | 7d -4.1 | SteakhouseFi | 
+3 725.6 M | Gauntlet | Risk Curators | 7d -0.6 | gauntlet_xyz | 
+4 438.9 M | Aave V3 | Lending | 7d 1.0 | aave | parent#aave
+5 275.1 M | Uniswap V3 | Dexs | 7d 0.8 | Uniswap | parent#uniswap
+6 247.7 M | Grove Finance | Onchain Capital Allocator | 7d -6.1 | grovedotfinance | 
+7 99.3 M | Aero Slipstream | Dexs | 7d 5.0 | aeroxyz | parent#aero-protocol
+8 77.2 M | Uniswap V4 | Dexs | 7d -26.3 | Uniswap | parent#uniswap
+9 60.7 M | Aera V3 | Onchain Capital Allocator | 7d 0.1 | aerafinance | parent#aera
+10 59.0 M | LayerZero V2 | Bridge | 7d None | LayerZero_Core | parent#layerzero
+11 58.0 M | Aerodrome Slipstream | Dexs | 7d -9.4 | aeroxyz | parent#aero-protocol
+12 57.1 M | Uniswap V2 | Dexs | 7d 34.7 | Uniswap | parent#uniswap
+13 47.2 M | SoDEX Bridge | Bridge | 7d -0.4 | sodex_official | parent#sosovalue
+14 45.6 M | Aero Basic | Dexs | 7d 1.0 | aeroxyz | parent#aero-protocol
+15 41.0 M | Aerodrome V1 | Dexs | 7d -3.3 | aeroxyz | parent#aero-protocol
+16 37.3 M | Clearstar | Risk Curators | 7d -7.8 | ClearstarLabs | 
+17 33.9 M | IPOR Fusion | Onchain Capital Allocator | 7d -1.5 | ipor_io | parent#ipor
+18 25.1 M | CCIP | Bridge | 7d -3.8 | chainlink | parent#chainlink
+19 23.8 M | BitFi Basis | Basis Trading | 7d -0.2 | Bitfi_Org | parent#bitfi
+20 21.8 M | Aave V4 | Lending | 7d 9.1 | aave | parent#aave
+21 20.3 M | 40 Acres | Lending | 7d -5.3 | 40acres_Finance | 
+22 17.8 M | Aerodrome Ignition | Launchpad | 7d -1.1 | aeroxyz | parent#aero-protocol
+23 17.2 M | Compound V3 | Lending | 7d 0.7 | Compound_xyz | parent#compound-finance
+24 17.0 M | PancakeSwap AMM V3 | Dexs | 7d -1.1 | PancakeSwap | parent#pancakeswap
+25 15.0 M | YO Protocol | Yield Aggregator | 7d -13.1 | yield | 
+26 13.7 M | Fluid Lending | Lending | 7d 7.9 | 0xfluid | parent#fluid
+27 13.1 M | Tulipa Capital | Risk Curators | 7d -1.0 | tulipacapital | 
+28 13.1 M | Ember | RWA | 7d -0.5 | EmberProtocol | 
+29 13.1 M | Syntetika | Risk Curators | 7d 0.1 | Syntetika | 
+30 13.0 M | XSY | Basis Trading | 7d -0.0 | xsy_fi | 
+31 12.8 M | vfat.io | Yield Aggregator | 7d -0.2 | vfat_io | parent#vfat
+32 12.4 M | Arrakis Modular | Liquidity Manager | 7d -1.0 | ArrakisFinance | parent#arrakis-finance
+33 11.9 M | Beefy | Yield Aggregator | 7d -3.4 | beefyfinance | 
+34 10.5 M | ZEROBASE CeDeFi | Basis Trading | 7d -0.7 | zerobasezk | 
+35 10.2 M | Veranta | Derivatives | 7d 0.2 | verantaxyz | 
+36 8.8 M | Harvest Finance | Yield Aggregator | 7d -8.1 | harvest_finance | 
+37 8.2 M | Exactly | Lending | 7d -1.2 | ExactlyProtocol | 
+38 7.2 M | Morpho Midnight | Lending | 7d -14.2 | Morpho | parent#morpho
+39 7.1 M | Block Analitica | Risk Curators | 7d -2.4 | BlockAnalitica | 
+40 7.0 M | Moonwell Vaults | Onchain Capital Allocator | 7d -2.5 | MoonwellDeFi | parent#moonwell
