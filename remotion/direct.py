@@ -288,6 +288,18 @@ try:
                 # the scene's own photo is bad (or already used): best unused photo that no later scene owns
                 spare = sorted((n for n in info if ok(n) and n not in taken and n not in later(i)), key=score, reverse=True)
                 want = spare[:1]
+                if not want:
+                    # thin pool: reuse a good photo (re-framed differently) rather than show a logo / flyer / the same shot twice in a row
+                    prev = scenes[i - 1].get('image') if i else None
+                    again = sorted((n for n in info if ok(n) and cands[n - 1]['path'] != prev), key=score, reverse=True)
+                    if again:
+                        n = again[(i * 7) % len(again)] if len(again) > 1 else again[0]
+                        c = cands[n - 1]
+                        if c['path'] != s.get('image'):
+                            changes.append({'scene': i + 1, 'from': os.path.basename(s.get('image', '')), 'to': os.path.basename(c['path']), 'shows': 'reuse'})
+                        s['image'] = c['path']; s['real'] = not c['ai'] and not (info.get(n) or {}).get('ai'); s['credit'] = c['site'] if s['real'] else ''
+                        s['kind'] = (info.get(n) or {}).get('kind', '')
+                    continue
         if not want:
             continue
         main = cands[want[0] - 1]
