@@ -1,0 +1,33 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+5hu_job_1795933250050.json
+5hu_job_1795900838979.json
+5hu_job_1795882848885.json
+5hu_job_1795861246783.json
+5hu_job_1795855761242.json
+JOB=archive/5hu_job_1795933250050.json
+['align_words', 'bpm', 'captions', 'carousel', 'channel', 'comp', 'end_question', 'episode', 'music', 'output', 'scenes', 'send_cta', 'signoff', 'silent', 'slot', 'story_known', 'story_type', 'ticker', 'vo_words', 'voice', 'voiceover', 'wiki_dbg']
+{'image': 'assets/5hu_img_1795933250050_1.png', 'duration': '2', 'on_screen_text': 'Ice rink moms. Fall 2026.', 'image_prompt': 'Vertical editorial shot: a structured puffer coat in a cool icy palette on an anonymous mo', 'center': "{'type': 'none'}", 'vo_segment': 'She built a collection around ice rink moms.', 'real': 'False', 'credit': ''}
+{'image': 'assets/5hu_img_1795933250050_2.png', 'duration': '5', 'on_screen_text': 'Petra Fagerström, London', 'image_prompt': 'Vertical portrait-mood shot: a designer in a sparse studio, shot from mid-distance, calm n', 'center': "{'type': 'none'}", 'vo_segment': "London's Petra Fagerström.", 'real': 'False', 'credit': ''}
+{'image': 'assets/5hu_img_1795933250050_3.png', 'duration': '4', 'on_screen_text': 'Lenticular print. New puffers.', 'image_prompt': 'Vertical close-up: shifting lenticular fabric surface on a puffer coat, light refracting a', 'center': "{'type': 'entity', 'kind': 'company', 'name': 'Petra Fagerström', 'wiki': 'Petra Fagerströ", 'vo_segment': "Trompe-l'œil lenticular print, now puffer coats.", 'real': 'False', 'credit': ''}
+{'image': 'assets/5hu_img_1795933250050_4.png', 'duration': '4', 'on_screen_text': 'Carrying lost glory.', 'image_prompt': 'Vertical fashion shot: an anonymous model from behind in a dramatic puffer silhouette, moo', 'center': "{'type': 'none'}", 'vo_segment': "Sorrow, glory days — that's the silhouette.", 'real': 'False', 'credit': ''}
+{'image': 'assets/5hu_img_1795933250050_5.png', 'duration': '10', 'on_screen_text': 'LVMH Prize. Watch this.', 'image_prompt': 'Vertical mood shot: a shadowy backstage rail of coats in cool-toned fabric, single overhea', 'center': "{'type': 'none'}", 'vo_segment': 'LVMH Prize next?', 'real': 'False', 'credit': ''}
+False 124 assets/5hu_music_1795933250050.mp3
+5hu_episode
+5hu_featured.jsonl
+5hu_growth_log.json
+5hu_ig_health.json
+5hu_reviews.json
+5hu_silent_n
+5hu_strategy.before.json
+5hu_strategy.json
+approvals
+archive
+assets
+jobs
+outputs
+processing
+public
+test_5hu_exec.log
+test_growth_exec.log
+tg_outbox
+workflow.json
