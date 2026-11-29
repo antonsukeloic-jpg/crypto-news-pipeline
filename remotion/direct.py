@@ -130,17 +130,21 @@ def animate(hero_path, kind, stamp, assets):
     os.makedirs(pdir, exist_ok=True)
     cv2.imwrite(os.path.join(pdir, 'hero.jpg'), frame, [cv2.IMWRITE_JPEG_QUALITY, 92])
     try:
+        # camera motion only: these are real people and real pieces - the AI must not invent a pose or change the garment
         if kind in ('detail', 'product'):
-            prompt = ('Slow cinematic macro camera glide across the piece, soft studio light sweeping over the material, the fabric texture '
-                      'catches the light. Keep the piece, its shape, colours and details exactly as in the photo. No text, no new objects, no morphing.')
+            prompt = ('Slow cinematic macro camera glide across the piece, soft studio light sweeping over the material. The piece itself stays '
+                      'perfectly still and unchanged: same shape, colours and details as in the photo. No text, no new objects, no morphing.')
         else:
-            prompt = ('Fashion film: the model breathes, shifts their weight and turns very slightly, fabric moves naturally, slow camera push-in. '
-                      'Keep the clothes, face, colours and details exactly as in the photo. No text, no new people or objects, no morphing.')
+            prompt = ('Slow cinematic camera push-in with subtle parallax and a soft light flicker, like a fashion film. The people and the clothes stay '
+                      'still and unchanged: same pose, face, colours and details as in the photo. No text, no new people or objects, no morphing.')
         body = json.dumps({'prompt': prompt, 'image_url': PUBLIC_URL + '/' + tok + '/hero.jpg', 'duration': 5}).encode()
         req = urllib.request.Request(I2V_URL, data=body, method='POST',
                                      headers={'Authorization': auth, 'Accept': 'application/json', 'Content-Type': 'application/json'})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            sub = json.load(r)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                sub = json.load(r)
+        except urllib.error.HTTPError as e:
+            raise RuntimeError('i2v HTTP %s %s' % (e.code, e.read(200).decode('utf8', 'replace')))
         st_url = sub.get('status_url')
         note['i2v_request'] = sub.get('request_id')
         if not st_url:
@@ -337,6 +341,8 @@ try:
                 note['clip'] = 'skip: wide hero'
         except Exception as e:
             note['clip'] = 'fail: ' + str(e)[:160]
+            if re.search(r'40[23]|credit|balance|insufficient', str(e), re.I):
+                open('/root/shared/5hu_alert.txt', 'w').write('⚠️ 5HU: the animated opening shot failed (%s). Higgsfield API credits may need a top-up; videos still post with a still photo.' % str(e)[:80])
     else:
         note['clip'] = 'off' if not os.path.exists(HERO_FLAG) else 'skip: hero %s' % (hp.get('kind') or 'none')
     job['directed'] = True

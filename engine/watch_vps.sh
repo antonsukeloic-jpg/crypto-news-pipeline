@@ -191,7 +191,7 @@ vo=(j.get('voiceover','') or '').strip(); hook=re.split(r'(?<=[.!?])\\s',vo,1)[0
 sc=j.get('scenes') or [{}]; title=((j.get('carousel') or {}).get('cover') or sc[0].get('on_screen_text') or hook)[:80]
 print(json.dumps({'ts':int(time.time()*1000),'title':title,'hook':hook,
   'creators':j.get('creators',[]),'episode':j.get('episode'),'words':len(vo.split()),'end_question':j.get('end_question',''),
-  'collab':bool([c for c in (j.get('creators') or []) if c.get('instagram')]),'slot':j.get('slot','main'),'send_cta':bool(j.get('send_cta')),'story_type':j.get('story_type',''),'known':bool(j.get('story_known')),'silent':bool(j.get('silent'))},ensure_ascii=False))" "$1" >> "$ROOT/5hu_featured.jsonl" 2>/dev/null
+  'collab':bool([c for c in (j.get('creators') or []) if c.get('instagram')]),'slot':j.get('slot','main'),'send_cta':bool(j.get('send_cta')),'story_type':j.get('story_type',''),'known':bool(j.get('story_known')),'silent':bool(j.get('silent')),'look':j.get('look','a')},ensure_ascii=False))" "$1" >> "$ROOT/5hu_featured.jsonl" 2>/dev/null
     # the story picker sees the last posts (title + famous/niche) through the strategy file -> keeps the niche mix
     python3 - "$ROOT" <<'P' 2>/dev/null
 import json,os,sys
@@ -351,8 +351,13 @@ while true; do
       slot=extra; case "$(TZ=Europe/Vilnius date +%H)" in 08|09|18|19) slot=main ;; esac
       # silent-edit A/B (2026-11-28): every 2nd extra-slot video has no AI voice (words on screen + music)
       silent=0; if [ "$slot" = extra ]; then sn=$(cat "$ROOT/5hu_silent_n" 2>/dev/null || echo 0); [ $((sn % 2)) -eq 0 ] && silent=1; echo $((sn + 1)) > "$ROOT/5hu_silent_n"; fi
-      python3 -c "import json,sys;p=sys.argv[1];j=json.load(open(p));j['episode']=int(sys.argv[2]);j['slot']=sys.argv[3];j['send_cta']=int(sys.argv[2])%2==1;j['silent']=sys.argv[4]=='1';json.dump(j,open(p,'w'),ensure_ascii=False)" "$dest" "$ep" "$slot" "$silent" \
-        && log "5HU episode Nº$ep ($slot slot, silent=$silent)"
+      # look A/B (2026-11-29, owner: "the videos all look the same"): A = kinetic techno edit, B = calm magazine edit; ABBA order
+      # so it never lines up with the odd/even send-CTA test. Force one look: echo a|b > /root/stack/look_5hu
+      ln=$(cat "$ROOT/5hu_look_n" 2>/dev/null || echo 0); echo $((ln + 1)) > "$ROOT/5hu_look_n"
+      look=a; case $((ln % 4)) in 1|2) look=b ;; esac
+      [ -s /root/stack/look_5hu ] && look=$(head -c1 /root/stack/look_5hu)
+      python3 -c "import json,sys;p=sys.argv[1];j=json.load(open(p));j['episode']=int(sys.argv[2]);j['slot']=sys.argv[3];j['send_cta']=int(sys.argv[2])%2==1;j['silent']=sys.argv[4]=='1';j['look']=sys.argv[5];json.dump(j,open(p,'w'),ensure_ascii=False)" "$dest" "$ep" "$slot" "$silent" "$look" \
+        && log "5HU episode Nº$ep ($slot slot, silent=$silent, look=$look)"
     fi
     bash "$RENDER" "$dest" "$ROOT" "$ROOT/$outp"
     if [ -f "$ROOT/$outp" ]; then
@@ -379,6 +384,7 @@ while true; do
     fi
     mv "$dest" "$ARCH/$name" 2>/dev/null
     mv "${dest%.json}.directed.json" "$ARCH/" 2>/dev/null   # photo director's version of the job (2026-11-29)
+    if [ -s "$ROOT/5hu_alert.txt" ]; then tg_text "$(cat "$ROOT/5hu_alert.txt")"; rm -f "$ROOT/5hu_alert.txt"; fi
   fi
   sleep 5
 done

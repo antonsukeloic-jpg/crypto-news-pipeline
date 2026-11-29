@@ -28,7 +28,7 @@ const beatAmp = (b) => { const r = rnd(b); return b % 8 === 0 ? 1.4 : r < 0.3 ? 
 const FRAMINGS = [
   {z: 1.0, x: 0, y: 0}, {z: 1.32, x: -60, y: -40}, {z: 1.16, x: 50, y: 60}, {z: 1.45, x: 30, y: -90},
 ];
-const Media = ({scene, dur, i, from}) => {
+const Media = ({scene, dur, i, from, calm}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const beat = (fps * 60) / BPM;
@@ -54,12 +54,17 @@ const Media = ({scene, dur, i, from}) => {
   const punch = i === 0 ? 1 : interpolate(frame, [0, 7], [1.12, 1.0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const drift = interpolate(frame, [0, dur], [1, 1.05]);
   // glitch on the cut: jitter + RGB-ish ghost for 6 frames
-  const glitch = i > 0 && frame < 6;
+  const glitch = !calm && i > 0 && frame < 6;
   const jx = glitch ? ((frame * 37) % 7 - 3) * 14 : 0;
   const base = {position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
     scale: String(fr.z * punch * drift * kick), translate: (fr.x + jx) + 'px ' + fr.y + 'px', transformOrigin: origin,
     filter: 'contrast(1.14) saturate(0.88) brightness(0.95)'};
-  if (wide) {
+  if (calm) {
+    // look B: every cut is a clean new picture with one slow push-in, no zoom steps, a soft kick
+    base.scale = String(interpolate(frame % (beat * 2), [0, beat * 2], [1.0, 1.035]) * (1 + (kick - 1) * 0.4));
+    base.translate = '0px 0px';
+    if (wide) base.objectPosition = (cur.focus ? (cur.focus.x * 100).toFixed(1) : '50') + '% 50%';
+  } else if (wide) {
     // landscape photo: fill the frame and pan across it (Ken Burns), direction alternates per scene
     const pan = interpolate(frame, [0, dur], i % 2 ? [82, 18] : [18, 82], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
     base.objectPosition = pan + '% 50%';
@@ -349,10 +354,104 @@ const stampFrom = (voice) => {
   return p(d.getUTCDate()) + '.' + p(d.getUTCMonth() + 1) + '.' + String(d.getUTCFullYear()).slice(2);
 };
 
+// ---- LOOK B (2026-11-29 A/B, owner: "the videos all look the same"): a calm magazine edit.
+// Thin white frame around the picture, hard cuts on the beat (no glitch / strobe / RGB), big stacked uppercase title at the bottom,
+// small clean subtitles, white outro. Look A (the kinetic techno edit above) stays unchanged; the watcher alternates A/B (ABBA).
+const FRAME = 26;
+const FrameB = ({episode}) => (
+  <>
+    <div style={{position: 'absolute', inset: 0, border: FRAME + 'px solid ' + BRAND.white, pointerEvents: 'none'}} />
+    <div style={{position: 'absolute', top: 150, left: 72, fontFamily: mono, fontSize: 24, letterSpacing: 4, color: BRAND.white,
+      textShadow: '0 2px 10px rgba(0,0,0,0.6)'}}>WHO'S NEXT {episode ? 'Nº' + String(episode).padStart(3, '0') : ''}</div>
+    <div style={{position: 'absolute', top: 140, right: 210, fontFamily: inter, fontWeight: 900, fontSize: 44, letterSpacing: -2, color: BRAND.white,
+      display: 'flex', alignItems: 'baseline', textShadow: '0 2px 10px rgba(0,0,0,0.5)'}}>
+      5HU<span style={{display: 'inline-block', width: 12, height: 12, borderRadius: 6, background: BRAND.lime, marginLeft: 4}} />
+    </div>
+  </>
+);
+const ShadeB = () => (
+  <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.78) 100%)'}} />
+);
+const HeadlineB = ({text, instant}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (!text) return null;
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const size = String(text).length > 30 ? 92 : String(text).length > 18 ? 112 : 136;
+  return (
+    <div style={{position: 'absolute', left: 72, right: 220, bottom: 760, fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 0.9,
+      letterSpacing: -4, textTransform: 'uppercase', color: BRAND.white}}>
+      {words.map((w, k) => {
+        const p = instant ? 1 : interpolate(frame - k * 2, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+        return <span key={k} style={{display: 'inline-block', marginRight: '0.2em', opacity: p, translate: '0px ' + (1 - p) * 40 + 'px',
+          clipPath: 'inset(0 0 ' + (1 - p) * 100 + '% 0)'}}>{w}</span>;
+      })}
+      <div style={{height: 10, width: interpolate(frame, [4, 16], [0, 220], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+        background: BRAND.lime, marginTop: 22}} />
+    </div>
+  );
+};
+const SubsB = ({caps}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const ms = (frame / fps) * 1000;
+  let ph = null;
+  for (const p of phrasesOf(caps, 5)) if (ms >= p[0].startMs) ph = p;
+  if (!ph) return null;
+  return (
+    <div style={{position: 'absolute', left: 72, right: 220, bottom: 560, fontFamily: inter, fontWeight: 600, fontSize: 46, lineHeight: 1.25,
+      color: BRAND.white, textShadow: '0 2px 14px rgba(0,0,0,0.9)'}}>
+      {ph.map((w, k) => (
+        <span key={k} style={{opacity: ms >= w.startMs - 40 ? 1 : 0.3, marginRight: 12,
+          borderBottom: ms >= w.startMs && ms < w.endMs + 60 ? '5px solid ' + BRAND.lime : '5px solid transparent'}}>{w.text}</span>
+      ))}
+    </div>
+  );
+};
+const OutroB = ({question, episode, sendCta}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = spring({frame, fps, config: {damping: 20}});
+  const qs = String(question || '').replace(/[?.!…]+$/, '').trim();
+  const parts = qs ? qs.split(/\s+or\s+/i) : [];
+  return (
+    <AbsoluteFill style={{background: BRAND.white, justifyContent: 'center', paddingLeft: 90, paddingRight: 200, opacity: interpolate(frame, [0, 4], [0, 1], {extrapolateRight: 'clamp'})}}>
+      {parts.length === 2 ? (
+        <div style={{fontFamily: inter, fontWeight: 900, fontSize: 150, lineHeight: 0.88, letterSpacing: -7, textTransform: 'uppercase', color: BRAND.black,
+          translate: '0px ' + (1 - p) * 60 + 'px'}}>
+          {parts[0]}<br /><span style={{color: '#9A9A95'}}>or</span> {parts[1]}?
+        </div>
+      ) : (
+        <div style={{fontFamily: inter, fontWeight: 900, fontSize: 260, letterSpacing: -14, color: BRAND.black}}>5HU</div>
+      )}
+      <div style={{height: 12, width: 260, background: BRAND.lime, marginTop: 40}} />
+      <div style={{fontFamily: mono, fontSize: 26, letterSpacing: 5, color: BRAND.black, marginTop: 36}}>
+        WHO'S NEXT{episode ? ' Nº' + String(episode).padStart(3, '0') : ''} · FOLLOW 5HU
+      </div>
+      <div style={{fontFamily: serif, fontStyle: 'italic', fontSize: 58, color: BRAND.black, marginTop: 14}}>{sendCta ? 'send it to someone who\'d wear it.' : 'we find them first.'}</div>
+    </AbsoluteFill>
+  );
+};
+const CutFlash = () => {
+  const frame = useCurrentFrame();
+  return <AbsoluteFill style={{background: BRAND.white, opacity: interpolate(frame, [0, 3], [0.55, 0], {extrapolateRight: 'clamp'})}} />;
+};
+
 const KINDS = ['wipe', 'split', 'smash'];
 
-const Scene = ({s, i, from, dur, layout, kind, accent}) => {
+const Scene = ({s, i, from, dur, layout, kind, accent, look}) => {
   const frame = useCurrentFrame();
+  if (look === 'b') {
+    return (
+      <AbsoluteFill>
+        <Media scene={s} dur={dur} i={i} from={from} calm />
+        <ShadeB />
+        <Center center={s.center} accent={accent} compact />
+        <HeadlineB text={s.on_screen_text} instant={i === 0} />
+        {i > 0 && <Sequence durationInFrames={4}><CutFlash /></Sequence>}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{translate: i > 0 ? shakeOf(frame, kind) : '0px 0px'}}>
       <Media scene={s} dur={dur} i={i} from={from} />
@@ -365,7 +464,8 @@ const Scene = ({s, i, from, dur, layout, kind, accent}) => {
   );
 };
 
-export const FiveHuVideo = ({scenes = [], voice, captions, voiceover, fps, music, bpm, signoff, signoffSec, episode, end_question, send_cta, silent}) => {
+export const FiveHuVideo = ({scenes = [], voice, captions, voiceover, fps, music, bpm, signoff, signoffSec, episode, end_question, send_cta, silent, look}) => {
+  const B = look === 'b';
   BPM = Number(bpm) || 132;
   const {durationInFrames} = useVideoConfig();
   const f = fps || 30;
@@ -384,14 +484,15 @@ export const FiveHuVideo = ({scenes = [], voice, captions, voiceover, fps, music
     <AbsoluteFill style={{backgroundColor: BRAND.black}}>
       {scenes.map((s, i) => (
         <Sequence key={i} from={tl[i].from} durationInFrames={tl[i].dur}>
-          <Scene s={s} i={i} from={tl[i].from} dur={tl[i].dur} accent={accent}
+          <Scene s={s} i={i} from={tl[i].from} dur={tl[i].dur} accent={accent} look={look}
             layout={s.center && s.center.type && s.center.type !== 'none' && !(s.real && s.center.type === 'entity') ? 0 : (s.real && s.center && s.center.type === 'entity') ? 1 + (seed + i) % 2 : (seed + i) % 3} kind={KINDS[(seed + i) % KINDS.length]} />
         </Sequence>
       ))}
-      <Grain />
-      <Header stamp={stampFrom(voice)} accent={accent} episode={episode} />
-      <Sequence durationInFrames={outroFrom}><Subs caps={subsCaps} /></Sequence>
-      <Sequence from={outroFrom}><Outro question={end_question} episode={episode} sendCta={send_cta} /></Sequence>
+      {!B && <Grain />}
+      {B ? <FrameB episode={episode} /> : <Header stamp={stampFrom(voice)} accent={accent} episode={episode} />}
+      <Sequence durationInFrames={outroFrom}>{B ? <SubsB caps={subsCaps} /> : <Subs caps={subsCaps} />}</Sequence>
+      <Sequence from={outroFrom}>{B ? <OutroB question={end_question} episode={episode} sendCta={send_cta} />
+        : <Outro question={end_question} episode={episode} sendCta={send_cta} />}</Sequence>
       {/* silent edit (A/B 2026-11-28): the voice still sets the timing, but only the words on screen tell the story */}
       {!silent && <Audio src={staticFile(voice)} />}
       {signoff && !silent && <Sequence from={outroFrom + 5}><Audio src={staticFile(signoff)} volume={1.15} /></Sequence>}
