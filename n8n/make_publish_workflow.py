@@ -11,14 +11,14 @@ Responds with {"ok": bool, "posts": [{network, ok, plannerUrl|error}]} so the wa
 
 Which networks each channel posts to is CHANNELS below (add a network only after it is connected in Metricool).
 """
-import json, sys, uuid
+import json, os, sys, uuid
 
 cred_id, dst = sys.argv[1], sys.argv[2]
 USER_ID = "6373812"
 CHANNELS = {
     # channel: Metricool blogId, networks to post to, caption style
     "5hu": {"blogId": "8237757", "networks": ["tiktok", "instagram", "youtube", "facebook"], "carousel": ["instagram", "tiktok", "facebook"],  # TikTok alternates: photo carousel + TikTok music / slideshow video + our music
-            "style": "5HU - fashion's next big names first. Cool, effortless, insider. Lowercase-friendly. Hashtags: niche fashion + designer/label name + city, e.g. #newdesigners #fashiontok #copenhagenfashion (vary them)."},
+            "style": "5HU - fashion's next big names first. Cool, effortless, insider. Names of designers, labels, places and events always keep their capital letters. Hashtags: niche fashion + designer/label name + city, e.g. #newdesigners #fashiontok #copenhagenfashion (vary them)."},
     "crypto": {"blogId": "", "networks": [],
                "style": "Fast crypto news. Lead with the number or the stakes. Always end with 'Not financial advice.' Hashtags: #crypto #bitcoin + coin/company names."},
     "vikops": {"blogId": "8107269", "networks": [],
@@ -85,6 +85,7 @@ CAPTION_PROMPT = (
     "CHANNEL STYLE: {{ $json.style }}\n"
     "VIDEO VOICEOVER: {{ $json.voiceover }}\n"
     "{{ $json.kind === 'carousel' ? 'CAROUSEL SLIDES (this is what the post shows): ' + $json.slidesText + '\\n' : '' }}"
+    "TODAY: {{ $now.setZone('Europe/Vilnius').toFormat('yyyy-MM-dd') }}\n"
     "STORY TITLE: {{ $json.title }}\n"
     "SUGGESTED HASHTAGS: {{ ($json.hashtags || []).join(' ') }}\n"
     "CREATORS (verified accounts; empty = none found): {{ JSON.stringify($json.creators || []) }}\n"
@@ -104,6 +105,8 @@ CAPTION_PROMPT = (
     "{{ $json.sendCta ? '- SEND LINE: right after the question add one short natural line inviting people to send this to the friend who would wear it (e.g. Send this to your most daring friend.) - never ask to tag anyone.\\n' : '' }}"
     "- If SERIES is given, put it on its own line right after that question (like: Who's Next Nº012) on instagram, tiktok and facebook - written exactly like that, never as a hashtag.\n"
     "- Never tell people to swipe, scroll or 'see more' (no 'swipe through every slide', 'swipe for more'): end on the story itself or one real question.\n"
+    "- YEARS: only write a year that is in the voiceover / title; when a tag or title needs the current season or year, use the year from TODAY - never guess one.\n"
+    "- Proper names (people, labels, places, events, publications) always keep their capital letters, even in a lowercase style.\n"
     "- SPELL EVERY NAME EXACTLY as in the voiceover / title (designers, labels, places) - also inside hashtags: #WillyChavarria, never a near-miss.\n"
     "- CREDIT THE CREATOR FIRST by NAME (designer / label, spelled exactly). NEVER write any @handle or @mention on any platform (owner rule: no tags at all). "
     "In youtube.description and facebook.text you may add their website URL from CREATORS (never a social-media link); never invent or guess a URL.\n\n"
@@ -146,7 +149,7 @@ const fixTags = (t) => String(t || '').replace(/#([\p{L}\p{N}_]{6,})/gu, (m, tag
   return '#' + (lowerStyle ? best.join('').toLowerCase() : best.map(w => w[0].toUpperCase() + w.slice(1)).join(''));
 });
 for (const k of Object.keys(cap)) { const c = cap[k]; if (c && typeof c === 'object') for (const f of ['text', 'title', 'description']) if (typeof c[f] === 'string') c[f] = fixTags(c[f]); }
-// owner 2026-11-25: no tags at all - safety net: any @handle a caption still contains becomes the plain name
+__CAPTION_FIXES__// owner 2026-11-25: no tags at all - safety net: any @handle a caption still contains becomes the plain name
 for (const k of Object.keys(cap)) { const c0 = cap[k]; if (!c0 || typeof c0 !== 'object') continue;
   for (const f of ['text', 'title', 'description']) { if (typeof c0[f] !== 'string') continue; let t = c0[f];
     for (const c of cr) for (const h of [c.instagram, c.tiktok]) if (h) t = t.split('@' + h).join(c.name);
@@ -189,6 +192,9 @@ for (const net of p.networks) {
 }
 return out;
 """
+
+# caption safety nets (names keep their capitals, no guessed years) live in caption_fixes.js, tested on their own
+BUILD = BUILD.replace("__CAPTION_FIXES__", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "caption_fixes.js")).read())
 
 REPORT = r"""
 const items = $input.all();
