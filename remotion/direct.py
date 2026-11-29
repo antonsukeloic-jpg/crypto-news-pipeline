@@ -248,7 +248,7 @@ try:
         'product (the piece alone) | campaign | portrait (a person, outfit not the point) | backstage | place | screenshot (web page, app, phone screen) | '
         'poster (flyer, magazine page or cover, graphic with words) | logo | collage (several photos in one) | other; '
         '"text" = none | little | lots (printed words or graphics on the image; ignore a tiny watermark); "ai" = true if it looks AI-generated; '
-        '"sharp" 1-5; "striking" 1-5 (would it stop a fashion person scrolling?); "shows" = max 8 words.\n'
+        '"person" = true if a person (face or body) is visible; "sharp" 1-5; "striking" 1-5 (would it stop a fashion person scrolling?); "shows" = max 8 words.\n'
         'RULES: never use screenshot, poster, logo, collage or other, a photo with lots of text, or sharp <= 2. '
         'Prefer real photos; use AI-looking images only when no usable real photo is left for that scene.\n'
         '"hero" = the single best FIRST frame: the piece itself (worn or close-up), sharp, striking, no text, still works cropped to a tall vertical frame. 0 if none.\n'
@@ -256,7 +256,7 @@ try:
         '(the designer as a person when the sentence introduces them; the pieces / looks when it describes the collection), then up to 2 more photos '
         'of the same subject for quick cuts. Scene 1 starts with the hero. Use each photo at most once in the whole video. '
         'Give [] for a scene when no usable photo fits it.\n'
-        'Output ONLY JSON: {"photos":[{"n":1,"kind":"look","text":"none","ai":false,"sharp":4,"striking":4,"shows":"..."}],"hero":1,"scenes":[[1,5],[2],[3,6,7],[4],[8]]}'})
+        'Output ONLY JSON: {"photos":[{"n":1,"kind":"look","text":"none","ai":false,"person":true,"sharp":4,"striking":4,"shows":"..."}],"hero":1,"scenes":[[1,5],[2],[3,6,7],[4],[8]]}'})
     res = parse_json(claude(content))
     info = {int(p.get('n', 0)): p for p in res.get('photos', []) if isinstance(p, dict)}
 
@@ -328,7 +328,8 @@ try:
     # ---- 3. animated opening shot (image-to-video), only for a real, striking hero
     hp = info.get(hero) or {}
     if (os.path.exists(HERO_FLAG) and scenes and hero and ok(hero) and cands[hero - 1]['path'] == scenes[0].get('image')
-            and hp.get('kind') in MOTION_KINDS and hp.get('text') == 'none' and int(hp.get('striking') or 0) >= 4):
+            and hp.get('kind') in MOTION_KINDS and hp.get('text') == 'none' and int(hp.get('striking') or 0) >= 4
+            and hp.get('person') is False):   # pieces only: no AI motion on real people's likeness (producer rule)
         try:
             h_img = imgs[cands[hero - 1]['path']]
             if h_img.shape[1] / h_img.shape[0] <= 0.9:    # portrait-ish photos only: a 9:16 crop of a wide shot loses the look
@@ -344,7 +345,7 @@ try:
             if re.search(r'40[23]|credit|balance|insufficient', str(e), re.I):
                 open('/root/shared/5hu_alert.txt', 'w').write('⚠️ 5HU: the animated opening shot failed (%s). Higgsfield API credits may need a top-up; videos still post with a still photo.' % str(e)[:80])
     else:
-        note['clip'] = 'off' if not os.path.exists(HERO_FLAG) else 'skip: hero %s' % (hp.get('kind') or 'none')
+        note['clip'] = 'off' if not os.path.exists(HERO_FLAG) else 'skip: hero %s%s' % (hp.get('kind') or 'none', ' with person' if hp.get('person') else '')
     job['directed'] = True
 except Exception as e:
     note['error'] = str(e)[:200]
