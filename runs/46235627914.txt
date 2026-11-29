@@ -1,0 +1,21 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+container=stack-n8n-1
+/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/dist/credentials/AnthropicApi.credentials.js
+72:    async authenticate(credentials, requestOptions) {
+73-        requestOptions.headers ??= {};
+74-        requestOptions.headers['x-api-key'] = credentials.apiKey;
+75-        if (credentials.header &&
+76-            typeof credentials.headerName === 'string' &&
+77-            credentials.headerName &&
+78-            typeof credentials.headerValue === 'string') {
+/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+n8n-nodes-langchain@file++++home+runner+_work+n8n+n8n+packages+@n8n+nodes-langchain/node_modules/@n8n/n8n-nodes-langchain/dist/nodes/vendors/Anthropic/actions/image/analyze.operation.js
+12:        name: 'text',
+22:        name: 'inputType',
+27:                name: 'Image URL(s)',
+31:                name: 'Binary File(s)',
+38:        name: 'imageUrls',
+51:        name: 'binaryPropertyName',
+65:        name: 'simplify',
+72:        name: 'options',
+80:                name: 'maxTokens',
+2.45.5
