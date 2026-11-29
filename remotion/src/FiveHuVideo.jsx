@@ -39,14 +39,17 @@ const Media = ({scene, dur, i, from}) => {
   // hard re-frame every bar (4 beats) inside the scene
   const bar = Math.floor(frame / (beat * 4));
   const f0 = FRAMINGS[(bar + i) % FRAMINGS.length];
-  // real photos: keep the designer / the pieces in frame (softer zoom); wide shots sit on a blurred copy instead of being cropped
-  // real photos: hard re-frame every bar toward the subject (face / piece from focus.py) - a visible new picture every ~1.8 s
-  // 2026-11-27: every HALF bar (~0.9 s at 132 bpm) - fashion-edit rhythm, more visual change per second for retention
+  // real photos: hard re-frame every HALF bar (~0.9 s at 132 bpm) toward the subject (face / piece from focus.py)
   const half = Math.floor(frame / (beat * 2));
-  const fz = [1.0, 1.28, 1.12, 1.4][(half + i) % 4];
-  const fr = scene.real ? {z: fz, x: 0, y: 0} : f0;
-  const origin = scene.real && scene.focus ? (scene.focus.x * 100).toFixed(1) + '% ' + (scene.focus.y * 100).toFixed(1) + '%' : '50% 40%';
-  const wide = scene.real && Number(scene.aspect) > 0.68;
+  // beat cuts (photo director, 2026-11-29): with extra photos of the same subject the scene hard-cuts to the next photo
+  // on every half bar instead of zooming into one still - real edit rhythm, a new picture every ~0.9 s
+  const list = [{image: scene.image, real: scene.real, focus: scene.focus, aspect: scene.aspect, credit: scene.credit}].concat(scene.cuts || []);
+  const cur = list[half % list.length];
+  const step = list.length > 1 ? Math.floor(half / list.length) : half;
+  const fz = [1.0, 1.28, 1.12, 1.4][(step + i) % 4];
+  const fr = cur.real ? {z: list.length > 1 ? [1.0, 1.14, 1.06, 1.2][(step + i) % 4] : fz, x: 0, y: 0} : f0;
+  const origin = cur.real && cur.focus ? (cur.focus.x * 100).toFixed(1) + '% ' + (cur.focus.y * 100).toFixed(1) + '%' : '50% 40%';
+  const wide = cur.real && Number(cur.aspect) > 0.68;
   // the very first frames of the video must be sharp and readable (owner data: 60-100% left within 3 s) - no punch, no glitch
   const punch = i === 0 ? 1 : interpolate(frame, [0, 7], [1.12, 1.0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const drift = interpolate(frame, [0, dur], [1, 1.05]);
@@ -60,18 +63,30 @@ const Media = ({scene, dur, i, from}) => {
     // landscape photo: fill the frame and pan across it (Ken Burns), direction alternates per scene
     const pan = interpolate(frame, [0, dur], i % 2 ? [82, 18] : [18, 82], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
     base.objectPosition = pan + '% 50%';
-    // 2026-11-27: wide photos also step in on every half bar (they used to only drift, so most article photos barely moved)
     base.scale = String(punch * kick * [1.04, 1.2, 1.1, 1.3][(half + i) % 4] * interpolate(frame, [0, dur], [1, 1.06]));
     base.translate = jx + 'px 0px';
   }
-  const src = scene.video ? null : staticFile(scene.image);
+  // animated opening shot (image-to-video of the hero photo): real motion, only the kick pulse on top; slowed if the scene is longer
+  if (scene.clip) {
+    const rate = Math.min(1, Math.max(0.5, (Number(scene.clip_sec) || 5) * fps / Math.max(1, dur)));
+    return (
+      <AbsoluteFill>
+        <OffthreadVideo src={staticFile(scene.clip)} muted playbackRate={rate}
+          style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: String(kick),
+            filter: 'contrast(1.1) saturate(0.92)'}} />
+        {scene.credit && <div style={{position: 'absolute', left: 72, top: 262, fontFamily: mono, fontSize: 20, letterSpacing: 3,
+          color: BRAND.white, opacity: 0.75, textTransform: 'uppercase', textShadow: '0 2px 8px rgba(0,0,0,0.8)'}}>photo · {scene.credit}</div>}
+      </AbsoluteFill>
+    );
+  }
+  const src = scene.video ? null : staticFile(cur.image || scene.image);
   return (
     <AbsoluteFill>
       {scene.video
         ? <OffthreadVideo src={staticFile(scene.video)} muted style={base} />
         : <Img src={src} style={base} />}
-      {scene.credit && <div style={{position: 'absolute', left: 72, top: 262, fontFamily: mono, fontSize: 20, letterSpacing: 3,
-        color: BRAND.white, opacity: 0.75, textTransform: 'uppercase', textShadow: '0 2px 8px rgba(0,0,0,0.8)'}}>photo · {scene.credit}</div>}
+      {cur.credit && <div style={{position: 'absolute', left: 72, top: 262, fontFamily: mono, fontSize: 20, letterSpacing: 3,
+        color: BRAND.white, opacity: 0.75, textTransform: 'uppercase', textShadow: '0 2px 8px rgba(0,0,0,0.8)'}}>photo · {cur.credit}</div>}
       {glitch && src && <Img src={src} style={{...base, translate: (fr.x + jx + 22) + 'px ' + fr.y + 'px', mixBlendMode: 'screen', opacity: 0.55,
         filter: 'hue-rotate(300deg) saturate(3)'}} />}
       {glitch && src && <Img src={src} style={{...base, translate: (fr.x + jx - 22) + 'px ' + fr.y + 'px', mixBlendMode: 'screen', opacity: 0.45,

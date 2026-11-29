@@ -520,6 +520,10 @@ by_name["Make Job File"]["parameters"]["jsCode"] = (
     "// the spoken last line wins: the outro must show the question the voice just asked (Nº017 test: VO 'Genius or too much?' vs field 'Rent it or buy it?')\n"
     "try { const j = JSON.parse(txt); const last = ((String(j.voiceover || '').trim().match(/[^.!?\u2026]+\\?\\s*$/) || [''])[0]).trim();\n"
     "  if (/\\bor\\b/i.test(last) && last.split(/\\s+/).length <= 7) { j.end_question = last; txt = JSON.stringify(j); } } catch (e) {}\n"
+    "// photo director (2026-11-29): the render step looks at ALL the story's photos (not just the 5 the script picked by caption)\n"
+    "try { const j = JSON.parse(txt); const ph = ($('Merge Photos').first().json.photos) || [];\n"
+    "  j.photo_pool = ph.map(p => ({ url: p.url, alt: String(p.alt || '').slice(0, 140), site: p.site || '' })).filter(p => /^https?:/.test(p.url)).slice(0, 16);\n"
+    "  const ps = $('Parse Selection').first().json; j.story = { title: String(ps.title || '').slice(0, 160) }; txt = JSON.stringify(j); } catch (e) {}\n"
     "const name = $('Code in JavaScript').first().json.jobFile;\n"
     "const bin = await this.helpers.prepareBinaryData(Buffer.from(txt, 'utf8'), name, 'application/json');\n"
     "return [{ json: { jobFile: name }, binary: { data: bin } }];")
@@ -603,7 +607,7 @@ _code["jsCode"] = _code["jsCode"].replace(_anchor,
     + _anchor)
 _old = 'vo_segment: s.vo_segment || ""};'
 assert _code["jsCode"].count(_old) == 1
-_code["jsCode"] = _code["jsCode"].replace(_old, 'vo_segment: s.vo_segment || "", real: !!s.photo_url, credit: s.photo_url ? (s.photo_site || _src) : ""};')
+_code["jsCode"] = _code["jsCode"].replace(_old, 'vo_segment: s.vo_segment || "", real: !!s.photo_url, credit: s.photo_url ? (s.photo_site || _src) : "", photo_url: s.photo_url || ""};')
 
 _ir = by_name["Image - Request"]
 for _bp in _ir["parameters"]["bodyParameters"]["parameters"]:
@@ -656,7 +660,8 @@ const words = vo.split(/\s+/).filter(Boolean).length;
 // weak hook (producer rule 2026-11-27): <=3 words, a comma list ("Light, shadow, Los Angeles."), or a banned opener
 const hook = (vo.split(/(?<=[.!?\u2026])\s/)[0] || '').trim();
 const hw = hook.split(/\s+/).filter(Boolean).length;
-const weakHook = hw <= 3 || (hook.match(/,/g) || []).length >= 2 || /^(in|meet|what if|remember|this is|introducing)\b/i.test(hook);
+const verbless = /^(a|an|the)\s/i.test(hook) && !/\b(is|are|was|were|has|have|had|made|makes|built|builds|put|puts|turned|turns|sold|sells|wore|wears|won|wins|launched|launches|dropped|drops|took|takes|cut|cuts|sewed|sews|used|uses)\b/i.test(hook);
+const weakHook = hw <= 3 || verbless || (hook.match(/,/g) || []).length >= 2 || /^(in|meet|what if|remember|this is|introducing)\b/i.test(hook);
 return [{ json: Object.assign({}, it, { _words: words, _maxWords: max, _hook: hook, _weakHook: weakHook,
   _tooLong: ((words > max || weakHook) ? 'yes' : 'no') }) }];"""
 _PICK_JS = r"""const orig = $('Length Check').first().json;
@@ -666,8 +671,12 @@ const m = raw.match(/"voiceover"\s*:\s*"((?:[^"\\]|\\.)*)"/);
 const n = (m ? m[1] : '').split(/\s+/).filter(Boolean).length;
 const scenes = (raw.match(/"vo_segment"\s*:/g) || []).length;
 const scenes0 = ((((orig.content || [])[0] || {}).text || '').match(/"vo_segment"\s*:/g) || []).length;
-// take the editor's version when it is valid and shorter (or fixed a weak hook) - even if still over the limit
-let pick = (n >= 12 && scenes === scenes0 && (n < orig._words || (orig._weakHook && n <= orig._words)))
+const hook1 = ((m ? m[1] : '').split(/(?<=[.!?\u2026])\s/)[0] || '').trim();
+const hw1 = hook1.split(/\s+/).filter(Boolean).length;
+const verbless1 = /^(a|an|the)\s/i.test(hook1) && !/\b(is|are|was|were|has|have|had|made|makes|built|builds|put|puts|turned|turns|sold|sells|wore|wears|won|wins|launched|launches|dropped|drops|took|takes|cut|cuts|sewed|sews|used|uses)\b/i.test(hook1);
+const fixedHook = orig._weakHook && hw1 >= 4 && hw1 <= 9 && !verbless1 && (hook1.match(/,/g) || []).length < 2 && !/^(in|meet|what if|remember|this is|introducing)\b/i.test(hook1);
+// take the editor's version when it is valid and shorter, or when it fixed a weak hook (scenes get trimmed below if needed)
+let pick = (n >= 12 && scenes === scenes0 && (n < orig._words || (fixedHook && n <= orig._maxWords + 6)))
   ? { j: Object.assign({}, it), note: orig._words + '->' + n } : { j: Object.assign({}, orig), note: 'kept ' + orig._words + ' (editor gave ' + n + ')' };
 // still too long -> drop the longest middle scene (never the hook, never the question) until it fits; min 4 scenes
 try {

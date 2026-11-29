@@ -378,6 +378,7 @@ while true; do
       tg_text "⚠️ $(job_channel "$dest"): a video failed to render ($outbase). Nothing was posted for this slot."
     fi
     mv "$dest" "$ARCH/$name" 2>/dev/null
+    mv "${dest%.json}.directed.json" "$ARCH/" 2>/dev/null   # photo director's version of the job (2026-11-29)
   fi
   sleep 5
 done

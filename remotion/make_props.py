@@ -57,10 +57,26 @@ for s in job['scenes']:
         except Exception:
             pass
     if s.get('vo_segment'): sc['vo_segment'] = s['vo_segment']
+    # photo director (2026-11-29): extra photos for beat cuts + an animated opening clip (remotion/direct.py)
+    if s.get('cuts'):
+        sc['cuts'] = []
+        for c in s['cuts']:
+            try:
+                b = os.path.basename(c['image']); shutil.copy(os.path.join(root, c['image']), os.path.join(pub, b))
+                wh = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0',
+                                     os.path.join(pub, b)], capture_output=True, text=True, timeout=10).stdout.strip().split(',')
+                sc['cuts'].append({'image': b, 'real': bool(c.get('real')), 'credit': c.get('credit', '') if c.get('real') else '',
+                                   'aspect': round(int(wh[0]) / int(wh[1]), 3)})
+            except Exception:
+                pass
+    if s.get('clip') and os.path.exists(os.path.join(root, s['clip'])):
+        b = os.path.basename(s['clip']); shutil.copy(os.path.join(root, s['clip']), os.path.join(pub, b))
+        sc['clip'] = b; sc['clip_sec'] = float(s.get('clip_sec') or 5)
     scenes.append(sc)
 # where the person / main object is in each real photo (covers + carousel crop around it); optional, fail-safe
 _fp = '/opt/focus/bin/python'
-_imgs = [os.path.join(pub, sc['image']) for sc in scenes if sc.get('real') and sc.get('image')]
+_imgs = [os.path.join(pub, sc['image']) for sc in scenes if sc.get('real') and sc.get('image')] + \
+        [os.path.join(pub, c['image']) for sc in scenes for c in (sc.get('cuts') or []) if c.get('image')]
 if _imgs and os.path.exists(_fp):
     try:
         _f = json.loads(subprocess.run([_fp, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'focus.py')] + _imgs,
@@ -68,6 +84,9 @@ if _imgs and os.path.exists(_fp):
         for sc in scenes:
             if sc.get('image') and os.path.join(pub, sc['image']) in _f:
                 sc['focus'] = _f[os.path.join(pub, sc['image'])]
+            for c in (sc.get('cuts') or []):
+                if os.path.join(pub, c['image']) in _f:
+                    c['focus'] = _f[os.path.join(pub, c['image'])]
     except Exception:
         pass
 out_obj = {'scenes': scenes, 'voice': voice_base, 'fps': 30}
@@ -87,7 +106,8 @@ if job.get('creators'): out_obj['creators'] = job['creators']
 if job.get('episode'): out_obj['episode'] = int(job['episode'])          # 5HU series number (Who's Next Nº…)
 if job.get('end_question'): out_obj['end_question'] = str(job['end_question'])[:60]   # two-option question in the outro
 if job.get('silent'): out_obj['silent'] = True   # A/B (2026-11-28): no AI voice - words on screen + music only
-if job.get('send_cta'): out_obj['send_cta'] = True   # A/B (2026-11-27): outro asks people to send it to a friend (DM sends = top IG reach signal)
+if job.get('send_cta'): out_obj['send_cta'] = True
+if job.get('look'): out_obj['look'] = str(job['look'])   # visual template A/B (2026-11-29)   # A/B (2026-11-27): outro asks people to send it to a friend (DM sends = top IG reach signal)
 out_obj['channel'] = channel
 # 5HU: fixed brand sign-off ("Follow Šū, we find them first.") played after the voice; render_vps.sh copies music/*.mp3 into public/music
 so = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music', '5hu_signoff.mp3')

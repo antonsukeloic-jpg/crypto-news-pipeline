@@ -5,6 +5,13 @@ PROJ="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$PROJ/public/logos" && cp -f "$PROJ"/logos/*.png "$PROJ/public/logos/"   # coin logos
 mkdir -p "$PROJ/public/music" && cp -f "$PROJ"/music/*.mp3 "$PROJ/public/music/" 2>/dev/null   # music beds (5HU)
 mkdir -p "$PROJ/public/fx" && cp -f "$PROJ"/fx/*.png "$PROJ/public/fx/" 2>/dev/null   # grain tiles (5HU)
+# 5HU photo director (2026-11-29): Claude vision drops screenshots/posters/logos, picks the hero + beat-cut photos,
+# optional image-to-video opening clip. Fail-safe: on any error it writes the job back unchanged.
+CH0=$(python3 -c "import json;print(json.load(open('$JOB')).get('channel',''))" 2>/dev/null)
+if [ "$CH0" = "5hu" ] && [ -x /opt/focus/bin/python ] && [ ! -e /root/stack/nodirector_5hu ]; then
+  timeout 480 /opt/focus/bin/python "$PROJ/direct.py" "$JOB" "$ROOT" "${JOB%.json}.directed.json" </dev/null 2>>"$PROJ/director.log" \
+    && [ -s "${JOB%.json}.directed.json" ] && JOB="${JOB%.json}.directed.json"
+fi
 python3 "$PROJ/make_props.py" "$JOB" "$ROOT" "$PROJ/public" "$PROJ/props.json" || exit 1
 cd "$PROJ" || exit 1
 EXTRA="--concurrency=3"

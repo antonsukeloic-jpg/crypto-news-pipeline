@@ -62,12 +62,16 @@ export const FiveHuCarousel = (props) => {
   const s = slides[Math.min(frame, slides.length - 1)];
   const n = slides.length;
   const seen = new Set();
-  const photos = (props.scenes || []).filter((x) => x.real && x.image && !seen.has(x.image) && seen.add(x.image));
+  // real photos of the scenes + the director's extra cut photos (2026-11-29); a story without any real photo uses the
+  // scene images for the cover only (Nº024's TikTok slideshow opened on an empty lime box)
+  const all = (props.scenes || []).flatMap((x) => [x].concat(x.cuts || []));
+  const photos = all.filter((x) => x.real && x.image && !seen.has(x.image) && seen.add(x.image));
+  const anyPhoto = photos.length ? null : all.find((x) => x.image);
   const c = props.carousel || {};
 
   // carousel cover = "card" layout + a different photo than the Reel cover, so the Reel and the carousel never look
   // like duplicates side by side in the Instagram / Facebook grid (owner feedback 2026-11-24)
-  const coverPhoto = photos.length > 1 ? photos[1] : photos[0];
+  const coverPhoto = photos.length > 1 ? photos[1] : (photos[0] || anyPhoto);
   const rest = photos.filter((x) => x !== coverPhoto);
   if (s.kind === 'cover') {
     const hook = c.cover || (props.scenes && props.scenes[0] && props.scenes[0].on_screen_text) || '';
