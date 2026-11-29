@@ -247,9 +247,9 @@ try:
         'For each photo: "n"; "kind" = look (an outfit worn by a person) | runway | detail (close-up of a garment, shoe, bag or jewellery) | '
         'product (the piece alone) | campaign | portrait (a person, outfit not the point) | backstage | place | screenshot (web page, app, phone screen) | '
         'poster (flyer, magazine page or cover, graphic with words) | logo | collage (several photos in one) | other; '
-        '"text" = none | little | lots (printed words or graphics on the image; ignore a tiny watermark); "ai" = true if it looks AI-generated; '
+        '"text" = none | little | lots (any readable printed words, brand names or graphics on the image count; only a tiny watermark or a logo stitched on the garment is none); "ai" = true if it looks AI-generated; '
         '"person" = true if a person (face or body) is visible; "sharp" 1-5; "striking" 1-5 (would it stop a fashion person scrolling?); "shows" = max 8 words.\n'
-        'RULES: never use screenshot, poster, logo, collage or other, a photo with lots of text, or sharp <= 2. '
+        'RULES: never use screenshot, poster, logo, collage or other, a photo with any text, or sharp <= 2. '
         'Prefer real photos; use AI-looking images only when no usable real photo is left for that scene.\n'
         '"hero" = the single best FIRST frame: the piece itself (worn or close-up), sharp, striking, no text, still works cropped to a tall vertical frame. 0 if none.\n'
         '"scenes" = for each script scene in order, a list of 1-3 photo numbers: first the main photo that matches that sentence '
@@ -262,7 +262,8 @@ try:
 
     def ok(n):
         p = info.get(n) or {}
-        return (1 <= n <= len(cands) and p.get('kind') not in BAD_KINDS and p.get('text') != 'lots' and int(p.get('sharp') or 0) >= 3)
+        # any readable printed words count (Nº25 test: a product shot with a huge brand word got through as 'little')
+        return (1 <= n <= len(cands) and p.get('kind') not in BAD_KINDS and p.get('text') == 'none' and int(p.get('sharp') or 0) >= 3)
 
     def good_real(n):
         return ok(n) and not cands[n - 1]['ai'] and not (info.get(n) or {}).get('ai')
