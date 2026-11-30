@@ -1,0 +1,8 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+]: [08:36:47] 5HU episode Nº28 (extra slot, silent=0, look=a)
+]: [08:38:24] OK 5hu_video_1796027781759.mp4
+]: [08:38:24] HELD (hold_5hu): 5hu_video_1796027781759.mp4 rendered, not posted
+{"at": "2026-11-30T08:36:48Z", "job": "1796027781759", "episode": 28, "pool": 6, "cands": 10, "rejected": [{"n": 4, "kind": "runway", "text": "little", "shows": "Lace cape over black satin trousers on runway"}, {"n": 8, "kind": "poster", "text": "lots", "shows": "Pink Chalanse show poster with illus
+/root/shared/jobs:
+
+/root/shared/processing:
