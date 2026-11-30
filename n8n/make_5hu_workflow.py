@@ -185,9 +185,12 @@ ps["jsCode"] = ps["jsCode"].replace("return [{ json: { link: sel.link,", "return
 # 11-28: the picker returned an empty link (no fashion candidate) and the whole run died; now fall back to a scout story
 _thr = "  if (!m) throw new Error('Parse Selection: no link in: ' + raw.slice(0, 300));"
 assert ps["jsCode"].count(_thr) == 1, "parse-selection throw line changed"
-ps["jsCode"] = ps["jsCode"].replace(_thr, "  const _fb = !m ? (cands.find(c => c.scout) || null) : null;\n"
+# 11-29 23:20: the picker answered in prose ("Looking at the three candidates: ...") with no link and NO scout story in the pool,
+# so the slot was lost. Fallback chain: scout story -> emerging-tier story -> niche-tier story, never a big house / mass retailer.
+ps["jsCode"] = ps["jsCode"].replace(_thr, "  const _big = /\\b(chanel|dior|vuitton|gucci|prada|herm[eè]s|saint laurent|balenciaga|valentino|versace|fendi|burberry|givenchy|zara|h&m|uniqlo|shein|nike|adidas)\\b/i;\n"
+    "  const _fb = !m ? (cands.find(c => c.scout) || cands.find(c => c.tier === 'emerging' && !_big.test(c.title)) || cands.find(c => c.tier === 'niche' && !_big.test(c.title)) || null) : null;\n"
     "  if (!m && !_fb) throw new Error('Parse Selection: no link in: ' + raw.slice(0, 300));\n"
-    "  if (!m) { sel = { link: _fb.link, title: _fb.title, reason: 'fallback: scout story' }; }")
+    "  if (!m) { sel = { link: _fb.link, title: _fb.title, reason: 'fallback: ' + (_fb.scout ? 'scout story' : _fb.tier + ' story') }; }")
 _old_link = "  const link = m[1] || m[0];"
 assert ps["jsCode"].count(_old_link) == 1
 ps["jsCode"] = ps["jsCode"].replace(_old_link, "  const link = m ? (m[1] || m[0]) : sel.link;")
