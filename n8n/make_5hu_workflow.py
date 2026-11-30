@@ -256,7 +256,7 @@ msg["content"] = (
     "- No body or weight comments about anyone. Describe clothes, not bodies.\n"
     "- scenes: exactly 5. Each = 1 VO sentence + one short on_screen_text + one visual + duration_sec. Durations sum to 14 (the video follows the voice, 12-18 s); scene 1 is about 2 s.\n"
     "- The scenes' vo_segment values, joined in order with spaces, MUST equal the voiceover.\n"
-    "- on_screen_text: max ~5 words. Scene 1 on_screen_text = the hook idea in max 5 words - never a place/season label like “Copenhagen. Pre-Spring 2027.”\n"
+    "- on_screen_text: max ~5 words. Scene 1 on_screen_text = the hook's TENSION for viewers watching on mute (most do): the strange or surprising thing itself, max 7 words, e.g. “WON IN LATEX AND CROCHET” or “A DRESS MADE OF SEATBELTS”. Never just the designer's name, never generic praise (award-winning, iconic, new collection), never a place/season label like “Copenhagen. Pre-Spring 2027.”\n"
     "- center: per scene, what shows in the MIDDLE of the frame. "
     "{\"type\":\"stat\",\"value\":\"2\",\"prefix\":\"$\",\"suffix\":\"B\",\"color\":\"green\",\"label\":\"max 5 words\"} for ONE striking number from the article "
     "(at most 1-2 scenes; value digits only; prefix/suffix short units like $, €, %, B, M, K; color red for a fall/loss, green for a rise, otherwise omit). "
@@ -653,8 +653,24 @@ for _n in w["nodes"]:
 assert _scr["content"].count("5 short sentences, one per scene (") == 1
 _scr["content"] = _scr["content"].replace("5 short sentences, one per scene (",
     "5 short sentences, one per scene - sentence 1 max 7 words, sentences 2-4 max 6 words each, the closing question max 5 words (", 1)
-_LEN_JS = r"""const it = $input.first().json;
-const raw = ((it.content || [])[0] || {}).text || '';
+_LEN_JS = r"""// 11-30: scene 1 on-screen text must carry the hook's tension for MUTED viewers (most watch without sound).
+// Nº26 showed "STORM NIJHUIS. AWARD-WINNING." while the voice said "won wearing latex and crochet" -> IG skip 91.5 %.
+// A name-only / generic-praise first headline is replaced by the spoken hook sentence (<= 8 words).
+const _fixOst = (txt) => { try {
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); const d = JSON.parse(txt.slice(a, b + 1));
+  const s1 = (d.scenes || [])[0]; if (!s1) return txt;
+  const t = String(s1.on_screen_text || '').trim(); const vo = String(d.voiceover || '');
+  const hook = ((vo.split(/(?<=[.!?…])\s/)[0] || '').trim()).replace(/[.!…]+$/, '');
+  const tw = t.replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(Boolean);
+  const generic = /\b(award[- ]?winning|iconic|new collection|debut|meet|introducing|the designer|rising star|one to watch|explained|the story|who'?s next)\b/i.test(t);
+  const capsOnly = tw.length <= 4 && tw.every(x => /^[\p{Lu}\d]/u.test(x) && new RegExp('\\b' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(vo));
+  const weak = tw.length <= 2 || generic || capsOnly;
+  const hw = hook.split(/\s+/).filter(Boolean).length;
+  if (weak && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+  return txt; } catch (e) { return txt; } };
+const it0 = $input.first().json;
+const raw = _fixOst(((it0.content || [])[0] || {}).text || '');
+const it = Object.assign({}, it0, { content: [Object.assign({}, (it0.content || [])[0] || {}, { text: raw })] });
 let st = {}; try { st = $('Strategy').first().json; } catch (e) {}
 const max = (parseInt(st.words_max, 10) || 28) + 2;
 const m = raw.match(/"voiceover"\s*:\s*"((?:[^"\\]|\\.)*)"/);
@@ -667,7 +683,22 @@ const verbless = /^(a|an|the)\s/i.test(hook) && !/\b(is|are|was|were|has|have|ha
 const weakHook = hw <= 3 || verbless || (hook.match(/,/g) || []).length >= 2 || /^(in|meet|what if|remember|this is|introducing)\b/i.test(hook);
 return [{ json: Object.assign({}, it, { _words: words, _maxWords: max, _hook: hook, _weakHook: weakHook,
   _tooLong: ((words > max || weakHook) ? 'yes' : 'no') }) }];"""
-_PICK_JS = r"""const orig = $('Length Check').first().json;
+_PICK_JS = r"""// 11-30: scene 1 on-screen text must carry the hook's tension for MUTED viewers (most watch without sound).
+// Nº26 showed "STORM NIJHUIS. AWARD-WINNING." while the voice said "won wearing latex and crochet" -> IG skip 91.5 %.
+// A name-only / generic-praise first headline is replaced by the spoken hook sentence (<= 8 words).
+const _fixOst = (txt) => { try {
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); const d = JSON.parse(txt.slice(a, b + 1));
+  const s1 = (d.scenes || [])[0]; if (!s1) return txt;
+  const t = String(s1.on_screen_text || '').trim(); const vo = String(d.voiceover || '');
+  const hook = ((vo.split(/(?<=[.!?…])\s/)[0] || '').trim()).replace(/[.!…]+$/, '');
+  const tw = t.replace(/[^\p{L}\p{N}\s'-]/gu, ' ').split(/\s+/).filter(Boolean);
+  const generic = /\b(award[- ]?winning|iconic|new collection|debut|meet|introducing|the designer|rising star|one to watch|explained|the story|who'?s next)\b/i.test(t);
+  const capsOnly = tw.length <= 4 && tw.every(x => /^[\p{Lu}\d]/u.test(x) && new RegExp('\\b' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(vo));
+  const weak = tw.length <= 2 || generic || capsOnly;
+  const hw = hook.split(/\s+/).filter(Boolean).length;
+  if (weak && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+  return txt; } catch (e) { return txt; } };
+const orig = $('Length Check').first().json;
 const it = $input.first().json || {};
 const raw = ((it.content || [])[0] || {}).text || '';
 const m = raw.match(/"voiceover"\s*:\s*"((?:[^"\\]|\\.)*)"/);
@@ -692,6 +723,7 @@ try {
   }
   if (cut) { pick.j = Object.assign({}, pick.j, { content: [Object.assign({}, pick.j.content[0], { text: JSON.stringify(d) })] }); pick.note += ' -> cut ' + cut + ' scene(s) -> ' + w; }
 } catch (e) { pick.note += ' (no cut: ' + String(e.message || e).slice(0, 60) + ')'; }
+try { pick.j = Object.assign({}, pick.j, { content: [Object.assign({}, pick.j.content[0], { text: _fixOst(pick.j.content[0].text) })] }); } catch (e) {}
 return [{ json: Object.assign({}, pick.j, { _shortened: pick.note }) }];"""
 _SHORT_PROMPT = ("=You are the editor of 5HU, a fast fashion video channel. The script JSON below has a voiceover of {{ $json._words }} words. "
     "It MUST be at most {{ $json._maxWords - 2 }} words.\n"
