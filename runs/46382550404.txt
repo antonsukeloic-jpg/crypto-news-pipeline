@@ -1,0 +1,5 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+telegram=302
+OK -> /root/shared/wf_5hu.json: 46 nodes, id=FiveHuFashion001
+FIVEHU_UPDATED FiveHuFashion001
+FIVEHU_PUBLISHED (n8n restarted)
