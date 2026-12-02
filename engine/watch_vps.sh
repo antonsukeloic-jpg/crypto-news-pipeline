@@ -157,6 +157,12 @@ def strategy():
         careful=time.time()-t < int(h.get("carefulDays",14))*86400
     except Exception: careful=False
     return {"captionNotes":str(st.get("caption_notes",""))[:600],"tiktokCarousel":st.get("tiktok_carousel","ab"),"igCautious":careful}
+def tt_careful():   # TikTok careful mode (2026-12-02: videos stuck at 0 plays): only the 2 main-slot videos a day, no TikTok carousels
+    try:
+        import time,datetime; h=json.load(open("/root/shared/5hu_tt_health.json"))
+        t=datetime.datetime.fromisoformat(h["carefulSince"].replace("Z","+00:00")).timestamp()
+        return time.time()-t < int(h.get("carefulDays",7))*86400
+    except Exception: return False
 j=json.load(open(sys.argv[1]))
 credits=[]
 for s in j.get("scenes",[]):
@@ -166,7 +172,7 @@ print(json.dumps({"job":re.sub(r'^[a-f0-9]+__','',os.path.basename(sys.argv[1]))
   "thumbnailUrl":sys.argv[3],"creators":j.get("creators",[]),"credits":credits[:4],
   "voiceover":j.get("voiceover",""),"title":(j.get("meta") or {}).get("title","") or j.get("hook",""),"hashtags":j.get("hashtags",[]),
   "episode":j.get("episode"),"endQuestion":j.get("end_question",""),"sendCta":bool(j.get("send_cta")),
-  **({"only":["tiktok","youtube","facebook"]} if j.get("slot")=="extra" else {}),**strategy()}))
+  **({"only":(["youtube","facebook"] if tt_careful() else ["tiktok","youtube","facebook"])} if j.get("slot")=="extra" else {}),**strategy()}))
 P
 )
   log "publishing $ch -> Metricool ($url)"
@@ -219,6 +225,12 @@ def strategy():
         careful=time.time()-t < int(h.get("carefulDays",14))*86400
     except Exception: careful=False
     return {"captionNotes":str(st.get("caption_notes",""))[:600],"tiktokCarousel":st.get("tiktok_carousel","ab"),"igCautious":careful}
+def tt_careful():   # TikTok careful mode (2026-12-02: videos stuck at 0 plays): only the 2 main-slot videos a day, no TikTok carousels
+    try:
+        import time,datetime; h=json.load(open("/root/shared/5hu_tt_health.json"))
+        t=datetime.datetime.fromisoformat(h["carefulSince"].replace("Z","+00:00")).timestamp()
+        return time.time()-t < int(h.get("carefulDays",7))*86400
+    except Exception: return False
 j=json.load(open(sys.argv[1])); base=sys.argv[2]; files=sys.argv[3].split(); ssu=sys.argv[4] if len(sys.argv)>4 else ""
 c=j.get("carousel") or {}
 txt="\n".join(f"{i+1}. {s.get('title','')} — {s.get('body','')}" for i,s in enumerate(c.get("slides",[])))
@@ -230,7 +242,7 @@ print(json.dumps({"kind":"carousel","job":re.sub(r'^[a-f0-9]+__','',os.path.base
   "images":[base+"/"+os.path.basename(f) for f in files],"slideshowUrl":ssu,"delayMin":int(os.environ.get("CAROUSEL_DELAY_MIN","180")),
   "slidesText":("COVER: "+str(c.get("cover",""))+"\n"+txt)[:2000],"creators":j.get("creators",[]),"credits":credits[:4],
   "voiceover":j.get("voiceover",""),"title":(j.get("meta") or {}).get("title","") or j.get("hook",""),"hashtags":j.get("hashtags",[]),
-  "episode":j.get("episode"),"endQuestion":j.get("end_question",""),**strategy()}))
+  "episode":j.get("episode"),"endQuestion":j.get("end_question",""),**({"only":["instagram","facebook"]} if tt_careful() else {}),**strategy()}))
 P
 )
     resp=$(curl -sS -m 180 -H 'Content-Type: application/json' -d "$cp" https://n8n.visualforma.cloud/webhook/social-publish 2>&1)
