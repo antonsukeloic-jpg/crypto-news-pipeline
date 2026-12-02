@@ -1,0 +1,44 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured
+27 main voiced cta look a piece niche | ZARA just called a Tokyo atelier.
+28 extra silent - look b piece niche | SoleFly laced a Jordan 5 like boxing boots.
+29 main voiced cta look b piece niche | KATO' built a flight jacket from beach cloth.
+30 extra voiced - look a designer niche | She broke both hips.
+31 main voiced cta look a designer niche | Seidler's earrings flip three different ways.
+32 extra silent - look b piece niche | Luar raided MCM's archive.
+33 main voiced cta look b designer niche | North West wore a tee about faking death.
+34 extra voiced - look a designer famous | Margiela's head of design just took McQueen.
+35 main voiced cta look a piece niche | Stadion made a corner shop bag iconic.
+== director
+12-01T06:21 31 cands 5 rej 2 cuts 0 clip skip: hero look with person 
+12-01T10:20 32 cands 14 rej 5 cuts 2 clip skip: hero campaign with person 
+12-01T16:21 33 cands 11 rej 7 cuts 0 clip skip: hero none 
+12-01T21:21 34 cands 12 rej 4 cuts 2 clip skip: hero runway with person 
+12-02T06:21 35 cands 14 rej 7 cuts 1 clip skip: hero look with person 
+== runs 48h
+5hu ok 48h: (9,)
+== watcher
+]: [10:23:03] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":449154636,"error":""},{"network":"youtube","ok":true,"plan
+]: [16:23:23] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":449684301,"error":""},{"network":"instagram","ok":true,"pl
+]: [16:23:34] carousel publish response: {"ok":true,"posts":[{"network":"tiktok (photo carousel, TikTok music)","ok":true,"plannerUrl":"","id":449684566,"error":
+]: [21:23:12] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":450102216,"error":""},{"network":"youtube","ok":true,"plan
+]: [06:23:04] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":450520711,"error":""},{"network":"instagram","ok":true,"pl
+]: [06:23:13] carousel publish response: {"ok":true,"posts":[{"network":"tiktok (slideshow, our music)","ok":true,"plannerUrl":"","id":450520795,"error":""},{"ne
+== health
+{"lastRestrictedAt":"2026-11-25T09:53:00Z","carefulDays":14}
+
+autopost_5hu
+hero_5hu
+quiet_5hu
+== growth
+2026-12-01T04:40:40.187Z change: null
+2026-12-02T04:40:39.278Z change: null
+{"posts": 24, "igSkip": 80.6, "igWatchPct": 14.51, "igEngPer1k": 0, "ttViews": 227, "ytViewSec": 2.3180677083333334, "fbWatchSec": 2.314}
+19 average {}
+20 average {}
+21 average {}
+22 better {}
+23 worse {}
+24 worse {}
+25 average {}
+26 worse {}
