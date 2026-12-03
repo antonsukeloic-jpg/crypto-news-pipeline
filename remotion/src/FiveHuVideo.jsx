@@ -370,7 +370,8 @@ const FrameB = ({episode}) => (
   </>
 );
 const ShadeB = () => (
-  <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.78) 100%)'}} />
+  // 12-03: white titles were unreadable over bright / white photos (Nº40 test) -> the dark band starts above the headline
+  <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 34%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.72) 66%, rgba(0,0,0,0.86) 100%)'}} />
 );
 const HeadlineB = ({text, instant}) => {
   const frame = useCurrentFrame();
@@ -380,7 +381,7 @@ const HeadlineB = ({text, instant}) => {
   const size = String(text).length > 30 ? 92 : String(text).length > 18 ? 112 : 136;
   return (
     <div style={{position: 'absolute', left: 72, right: 220, bottom: 760, fontFamily: inter, fontWeight: 900, fontSize: size, lineHeight: 0.9,
-      letterSpacing: -4, textTransform: 'uppercase', color: BRAND.white}}>
+      letterSpacing: -4, textTransform: 'uppercase', color: BRAND.white, textShadow: '0 4px 28px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.5)'}}>
       {words.map((w, k) => {
         const p = instant ? 1 : interpolate(frame - k * 2, [0, 6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
         return <span key={k} style={{display: 'inline-block', marginRight: '0.2em', opacity: p, translate: '0px ' + (1 - p) * 40 + 'px',
