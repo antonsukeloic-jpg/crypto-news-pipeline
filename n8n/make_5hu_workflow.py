@@ -218,6 +218,8 @@ by_name["Select Story"]["parameters"]["messages"]["values"][0]["content"] = (
     "Never fragrance, beauty, make-up or skincare stories - only clothes, shoes, bags and jewellery. "
     "Never pick a story that is only about big brands or sportswear giants (Nike, Adidas, Converse, New Balance, Zara, H&M, Uniqlo, Shein...) or that names no designer.\n"
     "NEVER pick a big luxury house or conglomerate (Louis Vuitton, Chanel, Dior, Gucci, Armani, Prada, LVMH, Kering...), a mass retailer, or a celebrity story - 5HU is about the next names, not the established ones. A famous house is OK only when the story is really about a NEW young designer (e.g. a debut as creative director), or about ONE specific new piece (never a show review, campaign, business or celebrity news). Sportswear giants only as a designer's collab piece, with the designer named.\n"
+    "3-NAMES EPISODE (since 2026-12-03, our best video ever was one): a candidate that names SEVERAL new designers - a prize shortlist or finalists, a graduate show, a 'designers to know' / new-names roundup, a new-talent showcase - can become a 3-names episode (type list). "
+    "{{ $('Strategy').first().json.listDue ? 'No 3-names episode in our last posts: if such a candidate exists, PICK IT now (type list).' : 'We had a 3-names episode recently: pick a single designer or piece story this time.' }}\n"
     "Candidates tagged RISING or emerging are usually best. Freshness matters: newer beats older.\n"
     "MIX (owner 2026-11-27: niche fashion that's interesting but less mainstream; a better-known label only now and then): at most 1 video in 4 "
     "may be about a famous or established label. OUR LAST POSTS (newest last):\n{{ $('Strategy').first().json.recentText }}\n"
@@ -226,7 +228,7 @@ by_name["Select Story"]["parameters"]["messages"]["values"][0]["content"] = (
     "sales/affiliate lists, horoscopes, sponsored posts, celebrity relationship gossip, essays without news, "
     "and anything that can't be told accurately in 15 seconds.\n\n"
     "Output ONLY valid JSON, no markdown, no code fences. Inside JSON strings use typographic quotes “ ” instead of the ASCII double quote.\n"
-    "{\"link\":\"<exact LINK of the chosen story>\",\"title\":\"<its title>\",\"type\":\"designer|piece\",\"known\":true|false,\"reason\":\"<max 12 words>\","
+    "{\"link\":\"<exact LINK of the chosen story>\",\"title\":\"<its title>\",\"type\":\"designer|piece|list\",\"known\":true|false,\"reason\":\"<max 12 words>\","
     "\"alt\":{\"link\":\"<LINK of the best NICHE story (known=false) among the other candidates, if any>\",\"title\":\"...\",\"type\":\"designer|piece\",\"known\":false}}\n"
     "known = true when the label or person is famous or established (a big house, a well-known designer brand, a celebrity); false for niche / new / independent names.\n\n"
     "CANDIDATES\n{{ $json.candidatesText }}")
@@ -244,6 +246,7 @@ msg["content"] = (
     "- Say names exactly as they are spelled in the article.\n"
     "- SIGNATURE FLAVOUR (owner loves it): English with a little French chic. Keep fashion words, events and names in their original language with their accents so the voice says them natively - Première Vision, haute couture, prêt-à-porter, savoir-faire, atelier, aubergine, maison, défilé, je ne sais quoi, Japanese/Italian/Scandinavian names as written. One or two such words per video, woven naturally into the English, never forced or translated.\n\n"
     "RULES\n"
+    "{{ $('Parse Selection').first().json.storyType === 'list' ? '- THIS IS A 3-NAMES EPISODE (the article names several new designers) - this overrides the ONE-idea rule: name exactly 3 of them, one per scene 2, 3 and 4, each with ONE concrete detail from the article (what they make, a material, a prize). Sentence 1 = the hook about the three, e.g. “Three names London is whispering about.” Scene 1 on_screen_text like “3 NAMES TO KNOW”. The last sentence asks which one, e.g. “Which one would you wear?” (end_question the same). This episode may use up to 6 more words than the limit below.\\n' : '' }}"
     "- ONE idea, told deeper - not a list of facts. Pick the single most interesting angle of the story (who they are, what is new, why it matters NOW) and build the 12-18 s around it. Never stack names, dates and numbers one after another.\n"
     "- voiceover: 22-28 words. HARD LIMIT: count the words before answering; if more than 30, rewrite shorter. 5 short sentences, one per scene (at most ONE \"...\" pause in the whole voiceover - viewers leave in the first 2 seconds, so no slow build-up).\n"
     "- THE FIRST 2 SECONDS DECIDE EVERYTHING. Sentence 1 is the HOOK: max 7 words, and it IS the single most surprising, concrete, visual fact of the story, said straight away - the thing that makes a scroller stop (like “She made a dress out of seatbelts.” or “A ¥1,000,000 dress. Instant noodles for dinner.”). "
@@ -431,9 +434,11 @@ const wmax = Math.min(34, Math.max(wmin + 4, parseInt(s.words_max, 10) || D.word
 const lessons = (Array.isArray(s.lessons) ? s.lessons : []).map(x => t(x, 160).trim()).filter(Boolean).slice(-8).join(' | ');
 // last posts (the render watcher keeps `recent` up to date): the story picker keeps the niche / famous mix (owner 2026-11-27)
 const recent = (Array.isArray(s.recent) ? s.recent : []).slice(-4);
-const recentText = recent.map(r => '- ' + t(r.title, 80) + ' (' + (r.known ? 'FAMOUS label' : 'niche') + ')').join('\n') || '- none yet';
+const recentText = recent.map(r => '- ' + t(r.title, 80) + ' (' + (r.known ? 'FAMOUS label' : 'niche') + (r.type === 'list' ? ', 3-names episode' : '') + ')').join('\n') || '- none yet';
 const famousLately = recent.slice(-3).some(r => r.known);
-return [{ json: { lessons, recentText, famousLately, story_focus: t(s.story_focus, 600), hook_notes: t(s.hook_notes, 600), caption_notes: t(s.caption_notes, 600),
+// 12-03: our best video on any platform (YouTube 888 views) was a 3-names roundup -> about one 3-names episode a day
+const listDue = !recent.some(r => r.type === 'list');
+return [{ json: { lessons, recentText, famousLately, listDue, story_focus: t(s.story_focus, 600), hook_notes: t(s.hook_notes, 600), caption_notes: t(s.caption_notes, 600),
   words_min: wmin, words_max: wmax, carousel: s.carousel !== false,
   tiktok_carousel: ['ab', 'photo', 'slideshow', 'off'].includes(s.tiktok_carousel) ? s.tiktok_carousel : 'ab' } }];
 """
@@ -672,7 +677,8 @@ const it0 = $input.first().json;
 const raw = _fixOst(((it0.content || [])[0] || {}).text || '');
 const it = Object.assign({}, it0, { content: [Object.assign({}, (it0.content || [])[0] || {}, { text: raw })] });
 let st = {}; try { st = $('Strategy').first().json; } catch (e) {}
-const max = (parseInt(st.words_max, 10) || 28) + 2;
+const _isList = (() => { try { return $('Parse Selection').first().json.storyType === 'list'; } catch (e) { return false; } })();
+const max = (parseInt(st.words_max, 10) || 28) + 2 + (_isList ? 6 : 0);
 const m = raw.match(/"voiceover"\s*:\s*"((?:[^"\\]|\\.)*)"/);
 const vo = (m ? m[1] : '');
 const words = vo.split(/\s+/).filter(Boolean).length;
