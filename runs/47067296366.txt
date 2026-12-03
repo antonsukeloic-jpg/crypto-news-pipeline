@@ -1,0 +1,24 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured
+36 extra silent look b designer niche | She named her brand after her father.
+37 main voiced look b piece niche | Nike hid the midsole.
+38 extra voiced look a designer niche | His collection spans 5,000 years of jewels.
+39 main voiced look a piece niche | Copenhagen eyewear hid its logo here.
+== runs 24h
+5hu ok: (4,)
+== publish
+]: [10:23:14] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":4507470
+]: [16:22:57] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":45124963
+]: [16:23:07] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"plannerUrl":"","i
+]: [21:23:22] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":4516519
+]: [06:23:22] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":45207210
+]: [06:23:32] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"plannerUrl":"","i
+== flags
+autopost_5hu
+hero_5hu
+quiet_5hu
+{"carefulSince":"2026-12-02T08:33:28Z","carefulDays":7,"why":"12-01: Nº31 and Nº34 public but 0 plays, Nº32 83; 6 TikTok posts/day on an 11-day-old auto-posting account"}
+
+== growth
+2026-12-03T04:40:45.771Z change: null
+{"posts": 28, "igSkip": 80, "igWatchPct": 14.6, "igEngPer1k": 0, "ttViews": 227, "ytViewSec": 2.212198924731183, "fbWatchSec": 2.338}
