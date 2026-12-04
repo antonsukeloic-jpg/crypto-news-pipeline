@@ -1,0 +1,24 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured
+40 extra voiced look b list niche | Three names Doha just gave $200,000 to.
+41 main voiced look a designer niche | He bonded lace to paper with liquid latex.
+42 extra silent look a piece niche | Iceland's oldest brand made shoes.
+43 main voiced look b piece niche | Dior's next show is in Dublin.
+== director
+40 cands 5 cuts 0 clip skip: hero look with person 
+41 cands 6 cuts 3 clip skip: hero look with person 
+42 cands 10 cuts 0 clip skip: hero detail with person 
+43 cands 10 cuts 3 clip skip: wide hero 
+== runs 24h
+5hu ok: (5,)
+== publish
+]: [10:23:45] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","i
+]: [16:23:25] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id
+]: [16:23:35] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"planner
+]: [21:23:39] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","i
+]: [06:22:54] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id
+]: [06:23:03] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"planner
+autopost_5hu hero_5hu quiet_5hu 
+== growth
+2026-12-04T04:40:39.120Z change: null
+{"posts": 32, "igSkip": 80, "igWatchPct": 15.64, "igEngPer1k": 0, "ttViews": 225, "ytViewSec": 2.211983425414365, "fbWatchSec": 2.233}
