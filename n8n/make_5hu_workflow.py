@@ -177,6 +177,10 @@ old = "return [{ json: { link: sel.link,"
 assert ps["jsCode"].count(old) == 1
 ps["jsCode"] = ps["jsCode"].replace(old,
     "// niche mix, enforced in code: after a famous-label story in the last 3 posts, a famous pick is swapped for the niche backup\n"
+    "// 12-04: the picker labelled 'Dior's next show is in Dublin' and 'kolor x ZARA' as niche -> big names are marked famous in code\n"
+    "const _bigH = /\\b(chanel|dior|louis vuitton|vuitton|gucci|prada|herm[e\u00e8]s|saint laurent|ysl|balenciaga|valentino|versace|fendi|burberry|givenchy|bottega veneta|loewe|celine|miu miu|mcqueen|margiela|armani|lvmh|kering|zara|h&m|uniqlo|shein|nike|adidas|new balance|converse)\\b/i;\n"
+    "if (sel && _bigH.test(String(sel.title || ''))) sel.known = true;\n"
+    "if (sel && sel.alt && _bigH.test(String(sel.alt.title || ''))) sel.alt.known = true;\n"
     "let _famousLately = false; try { _famousLately = !!$('Strategy').first().json.famousLately; } catch (e) {}\n"
     "if (_famousLately && sel.known === true && sel.alt && sel.alt.link && sel.alt.known === false && cands.some(c => c.link === sel.alt.link)) {\n"
     "  const _h = cands.find(c => c.link === sel.alt.link); sel = Object.assign({}, sel.alt, { title: sel.alt.title || (_h ? _h.title : ''), reason: 'niche swap (mix rule)', alt: null }); }\n"

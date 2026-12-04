@@ -244,9 +244,12 @@ const Center = ({center, accent, compact}) => {
     );
   }
   if (center.type === 'stat') {
-    const target = Number(center.value) || 0;
+    // 12-04: the script sometimes writes "200,000" -> Number() was NaN and the badge showed "$0" (Nº40)
+    const clean = String(center.value == null ? '' : center.value).replace(/[^0-9.]/g, '');
+    const target = Number(clean) || 0;
+    if (!target) return null;
     const prog = interpolate(frame, [4, 26], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-    const decimals = (String(center.value).split('.')[1] || '').length;
+    const decimals = (clean.split('.')[1] || '').length;
     const num = (center.prefix || '') + Number((target * prog).toFixed(decimals)).toLocaleString('en-US', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) + (center.suffix || '');
     return (
       <div style={{position: 'absolute', top: 700, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: p,
@@ -422,6 +425,9 @@ const OutroB = ({question, episode, sendCta}) => {
           translate: '0px ' + (1 - p) * 60 + 'px'}}>
           {parts[0]}<br /><span style={{color: '#9A9A95'}}>or</span> {parts[1]}?
         </div>
+      ) : qs ? (
+        <div style={{fontFamily: inter, fontWeight: 900, fontSize: qs.length > 22 ? 120 : 150, lineHeight: 0.9, letterSpacing: -6, textTransform: 'uppercase',
+          color: BRAND.black, translate: '0px ' + (1 - p) * 60 + 'px'}}>{qs}?</div>
       ) : (
         <div style={{fontFamily: inter, fontWeight: 900, fontSize: 260, letterSpacing: -14, color: BRAND.black}}>5HU</div>
       )}
@@ -447,7 +453,7 @@ const Scene = ({s, i, from, dur, layout, kind, accent, look}) => {
       <AbsoluteFill>
         <Media scene={s} dur={dur} i={i} from={from} calm />
         <ShadeB />
-        <Center center={s.center} accent={accent} compact />
+        {s.center && s.center.type !== 'stat' && <Center center={s.center} accent={accent} compact />}
         <HeadlineB text={s.on_screen_text} instant={i === 0} />
         {i > 0 && <Sequence durationInFrames={4}><CutFlash /></Sequence>}
       </AbsoluteFill>
