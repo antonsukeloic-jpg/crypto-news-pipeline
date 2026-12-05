@@ -1,0 +1,24 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured
+44 extra voiced look b piece niche | Kaia Gerber spotted in this Melbourne halter.
+45 main voiced look a designer niche | Vuscichè built a wardrobe from antique textiles.
+46 extra silent look a designer niche | Florentina Leitner made denim lederhosen happen.
+47 main voiced look b list niche | Three names Fashion Trust Arabia just backed.
+== director
+44 cands 11 cuts 2 clip skip: hero none 
+45 cands 5 cuts 0 clip skip: hero look with person 
+46 cands 13 cuts 2 clip skip: hero look with person 
+47 cands 14 cuts 1 clip skip: hero look with person 
+== runs 24h
+5hu ok: (4,)
+== publish
+]: [10:22:41] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","i
+]: [16:23:07] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id
+]: [16:23:18] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"planner
+]: [21:23:11] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","i
+]: [06:22:41] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id
+]: [06:22:49] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"planner
+autopost_5hu hero_5hu quiet_5hu 
+== growth
+2026-12-05T04:40:39.308Z change: null
+{"posts": 36, "igSkip": 80, "igWatchPct": 15.64, "igEngPer1k": 0, "ttViews": 221, "ytViewSec": 2.051089108910891, "fbWatchSec": 2.133}
