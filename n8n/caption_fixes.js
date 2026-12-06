@@ -4,8 +4,11 @@
 //  2) in YouTube tags and the YouTube title, a year that is not in the story becomes the current year.
 const capFix = (() => {
   const src = String(p.voiceover || '') + '\n' + String(p.slidesText || '');
-  const hints = ((p.hashtags || []).join(' ') + ' ' + (p.creators || []).map(c => c.name).join(' ') + ' ' + String(p.title || ''))
-    .replace(/#/g, ' ').replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').toLowerCase();
+  // 12-06: hints are whole WORDS from creator names and single-name hashtags (#Stadion, #Vaquera) only. The Title-Cased title and
+  // substring matching made ordinary sentence-start words look like names ("into Soft black leather", "Latex, Crochet & ...").
+  const hintWords = new Set(((p.creators || []).map(c => String(c.name || '')).join(' ') + ' ' +
+    (p.hashtags || []).map(h => String(h).replace(/^#/, '')).filter(h => /^\p{Lu}[\p{Ll}\p{N}]*$/u.test(h)).join(' '))
+    .toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean));
   const STOP = new Set(['the', 'a', 'an', 'this', 'that', 'these', 'those', 'it', 'its', 'in', 'on', 'at', 'for', 'and', 'but', 'or',
     'so', 'now', 'then', 'with', 'from', 'by', 'of', 'to', 'who', 'what', 'why', 'how', 'when', 'where', 'he', 'she', 'they', 'we',
     'you', 'i', 'his', 'her', 'their', 'our', 'your', 'is', 'was', 'just', 'one', 'two', 'three', 'new', 'next', 'not', 'meet',
@@ -26,7 +29,7 @@ const capFix = (() => {
       if (run.length >= 2) names.add(run.join(' '));
       else if (run.length === 1) {
         const w = run[0];
-        if (acronym(w) || /\p{Ll}\p{Lu}/u.test(w) || (!atStart && w.length >= 3) || (w.length >= 3 && hints.includes(w.toLowerCase())))
+        if (acronym(w) || /\p{Ll}\p{Lu}/u.test(w) || (!atStart && w.length >= 3) || (w.length >= 3 && hintWords.has(w.toLowerCase())))
           if (!STOP.has(w.toLowerCase())) names.add(w);
       }
       i = j + 1;
