@@ -197,15 +197,15 @@ vo=(j.get('voiceover','') or '').strip(); hook=re.split(r'(?<=[.!?])\\s',vo,1)[0
 sc=j.get('scenes') or [{}]; title=((j.get('carousel') or {}).get('cover') or sc[0].get('on_screen_text') or hook)[:80]
 print(json.dumps({'ts':int(time.time()*1000),'title':title,'hook':hook,
   'creators':j.get('creators',[]),'episode':j.get('episode'),'words':len(vo.split()),'end_question':j.get('end_question',''),
-  'collab':bool([c for c in (j.get('creators') or []) if c.get('instagram')]),'slot':j.get('slot','main'),'send_cta':bool(j.get('send_cta')),'story_type':j.get('story_type',''),'known':bool(j.get('story_known')),'silent':bool(j.get('silent')),'look':j.get('look','a')},ensure_ascii=False))" "$1" >> "$ROOT/5hu_featured.jsonl" 2>/dev/null
+  'collab':bool([c for c in (j.get('creators') or []) if c.get('instagram')]),'slot':j.get('slot','main'),'send_cta':bool(j.get('send_cta')),'story_type':j.get('story_type',''),'known':bool(j.get('story_known')),'silent':bool(j.get('silent')),'look':j.get('look','a'),'story':str((j.get('story') or {}).get('title',''))[:200]},ensure_ascii=False))" "$1" >> "$ROOT/5hu_featured.jsonl" 2>/dev/null
     # the story picker sees the last posts (title + famous/niche) through the strategy file -> keeps the niche mix
     python3 - "$ROOT" <<'P' 2>/dev/null
 import json,os,sys
 root=sys.argv[1]; sp=os.path.join(root,'5hu_strategy.json')
-rows=[json.loads(l) for l in open(os.path.join(root,'5hu_featured.jsonl')) if l.strip()][-6:]
+rows=[json.loads(l) for l in open(os.path.join(root,'5hu_featured.jsonl')) if l.strip()][-12:]   # 12-07: 12 kept so the picker sees ~3 days of source articles
 try: s=json.load(open(sp))
 except Exception: s={}
-s['recent']=[{'title':r.get('title',''),'known':bool(r.get('known')),'type':r.get('story_type','')} for r in rows]
+s['recent']=[{'title':r.get('title',''),'known':bool(r.get('known')),'type':r.get('story_type',''),'story':r.get('story','')} for r in rows]
 tmp=sp+'.tmp'; json.dump(s,open(tmp,'w'),ensure_ascii=False,indent=1); os.chown(tmp,1000,1000); os.replace(tmp,sp)
 P
   fi

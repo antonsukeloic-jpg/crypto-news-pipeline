@@ -143,7 +143,16 @@ if (scout.length) { ok++; all = all.concat(scout); }
 // only new stories: skip links already used (kept in workflow static data) and older than 72 h
 const _st = $getWorkflowStaticData('global'); const _seen = new Set(_st.seen5hu || []);
 const age = (x) => Date.now() - (new Date(x.date).getTime() || 0);
-all = all.filter(x => !_seen.has(x.link) && age(x) < (x.tier === 'emerging' ? 120 : 72) * 3600e3);
+// 12-07: one WWD article ran 3 times (Nº51, Nº53, Nº55) under 3 URLs: the Yahoo copy, the Yahoo copy + ?guccounter=1, the WWD original.
+// -> also skip a link that matches after dropping query/www/slash, and an article whose title matches one we already covered.
+const _norm = (u) => String(u || '').toLowerCase().replace(/[?#].*$/, '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+const _words = (t) => new Set(String(t || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').split(/\s+/).filter(w => w.length > 2));
+const _seenN = new Set([..._seen].map(_norm));
+let _covered = []; try { _covered = $('Strategy').first().json.recentStories || []; } catch (e) {}
+const _seenT = (_st.seenT5hu || []).slice(0, 80).concat(_covered).map(_words).filter(b => b.size >= 3);
+const _same = (x) => { const a = _words(x.title); if (a.size < 3) return false;
+  return _seenT.some(b => { let n = 0; for (const w of a) if (b.has(w)) n++; return n / Math.min(a.size, b.size) >= 0.7; }); };
+all = all.filter(x => !_seen.has(x.link) && !_seenN.has(_norm(x.link)) && !_same(x) && age(x) < (x.tier === 'emerging' ? 120 : 72) * 3600e3);
 if (!all.length) throw new Error('5HU: no new fashion stories (feeds read: ' + ok + ')');
 // newest 2 per source, then a pool with niche sources first: up to 8 niche + 4 mainstream, shuffled
 const per = {}; all.sort((a, b) => age(a) - age(b));
@@ -184,7 +193,10 @@ ps["jsCode"] = ps["jsCode"].replace(old,
     "let _famousLately = false; try { _famousLately = !!$('Strategy').first().json.famousLately; } catch (e) {}\n"
     "if (_famousLately && sel.known === true && sel.alt && sel.alt.link && sel.alt.known === false && cands.some(c => c.link === sel.alt.link)) {\n"
     "  const _h = cands.find(c => c.link === sel.alt.link); sel = Object.assign({}, sel.alt, { title: sel.alt.title || (_h ? _h.title : ''), reason: 'niche swap (mix rule)', alt: null }); }\n"
-    "const _st = $getWorkflowStaticData('global'); _st.seen5hu = [sel.link].concat(_st.seen5hu || []).slice(0, 500);\n" + old)
+    "const _st = $getWorkflowStaticData('global'); _st.seen5hu = [sel.link].concat(_st.seen5hu || []).slice(0, 500);\n"
+    "// 12-07: remember the article title too (the same article came back under another site's URL)\n"
+    "{ const _c = cands.find(c => c.link === sel.link); const _t = String((_c && _c.title) || sel.title || '').slice(0, 200);\n"
+    "  if (_t) _st.seenT5hu = [_t].concat(_st.seenT5hu || []).slice(0, 200); }\n" + old)
 ps["jsCode"] = ps["jsCode"].replace("return [{ json: { link: sel.link,", "return [{ json: { storyType: sel.type || '', storyKnown: sel.known === true, link: sel.link,", 1)
 # 11-28: the picker returned an empty link (no fashion candidate) and the whole run died; now fall back to a scout story
 _thr = "  if (!m) throw new Error('Parse Selection: no link in: ' + raw.slice(0, 300));"
@@ -228,6 +240,8 @@ by_name["Select Story"]["parameters"]["messages"]["values"][0]["content"] = (
     "MIX (owner 2026-11-27: niche fashion that's interesting but less mainstream; a better-known label only now and then): at most 1 video in 4 "
     "may be about a famous or established label. OUR LAST POSTS (newest last):\n{{ $('Strategy').first().json.recentText }}\n"
     "{{ $('Strategy').first().json.famousLately ? 'One of the last 3 was a famous label, so THIS story MUST be a niche / new / independent name or piece. Never repeat a label or designer from the last posts.\\n' : 'Never repeat a label or designer from the last posts.\\n' }}"
+    "ARTICLES WE ALREADY COVERED (last ~3 days): never pick one of these again, a copy of it on another site, or ANY story about a designer or label named in them:\n"
+    "{{ $('Strategy').first().json.recentStoriesText }}\n"
     "AVOID: deaths and obituaries, body or weight talk, anything about minors' bodies, crime/lawsuits with victims, shopping roundups, "
     "sales/affiliate lists, horoscopes, sponsored posts, celebrity relationship gossip, essays without news, "
     "and anything that can't be told accurately in 15 seconds.\n\n"
@@ -438,12 +452,16 @@ const wmax = Math.min(34, Math.max(wmin + 4, parseInt(s.words_max, 10) || D.word
 // playbook: short lessons the Growth Agent wrote after reviewing each of our posts (newest kept, max 8)
 const lessons = (Array.isArray(s.lessons) ? s.lessons : []).map(x => t(x, 160).trim()).filter(Boolean).slice(-8).join(' | ');
 // last posts (the render watcher keeps `recent` up to date): the story picker keeps the niche / famous mix (owner 2026-11-27)
-const recent = (Array.isArray(s.recent) ? s.recent : []).slice(-4);
+const recentAll = Array.isArray(s.recent) ? s.recent : [];
+const recent = recentAll.slice(-4);
+// 12-07: the source articles of our last ~3 days (the watcher keeps up to 12) -> no repeat story, no repeat designer
+const recentStories = recentAll.map(r => t(r.story, 160).trim()).filter(Boolean).slice(-12);
+const recentStoriesText = recentStories.map(x => '- ' + x).join('\n') || '- none logged yet';
 const recentText = recent.map(r => '- ' + t(r.title, 80) + ' (' + (r.known ? 'FAMOUS label' : 'niche') + (r.type === 'list' ? ', 3-names episode' : '') + ')').join('\n') || '- none yet';
 const famousLately = recent.slice(-3).some(r => r.known);
 // 12-03: our best video on any platform (YouTube 888 views) was a 3-names roundup -> about one 3-names episode a day
 const listDue = !recent.some(r => r.type === 'list');
-return [{ json: { lessons, recentText, famousLately, listDue, story_focus: t(s.story_focus, 600), hook_notes: t(s.hook_notes, 600), caption_notes: t(s.caption_notes, 600),
+return [{ json: { lessons, recentText, recentStories, recentStoriesText, famousLately, listDue, story_focus: t(s.story_focus, 600), hook_notes: t(s.hook_notes, 600), caption_notes: t(s.caption_notes, 600),
   words_min: wmin, words_max: wmax, carousel: s.carousel !== false,
   tiktok_carousel: ['ab', 'photo', 'slideshow', 'off'].includes(s.tiktok_carousel) ? s.tiktok_carousel : 'ab' } }];
 """
