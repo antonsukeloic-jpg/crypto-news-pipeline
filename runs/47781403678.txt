@@ -1,0 +1,25 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+48 designer []
+49 piece []
+50 piece []
+51 designer []
+52 list ['Luis Aponte Atelier', 'Juan de la Cruz']
+53 designer []
+54 designer []
+55 designer []
+== job story titles
+55 | First Look: Emily Dawn Long Partners With Mergers on First Los Angeles Store | None
+54 | EXCLUSIVE: Veronica Etro Returns to Fashion With Off the Menu | None
+53 | First Look: Emily Dawn Long Partners With Mergers on First Los Angeles Store | None
+52 | From Miami to New York and Paris: Florida Men's Fashion Week Enters a New Era of International Growth | None
+51 | First Look: Emily Dawn Long Partners With Mergers on First Los Angeles Store | None
+50 | Free the Youth Reimagines the Air Jordan 3 Retro in Glossy Patent Leather and Iridescent Panels | None
+5hu_job_1794776237860.json
+5hu_job_1794776966484.json
+5hu_job_1794777859420.json
+174
+== exec order
+Combine Feeds -> ['Select Story']
+Select Story -> ['Parse Selection']
+Parse Selection -> ['Article - Fetch']
+['HTML', 'Message a model', 'Code in JavaScript', 'Convert text to speech', 'Send message and wait for response', 'Save Image', 'Image - Request', 'Image - Get', 'Image - Download', 'Article - Fetch', 'Save Voice', 'Make Job File', 'If', 'Wait', 'Approved?', 'Split Scenes', 'Align', 'Add Captions', 'Every Hour', 'Combine Feeds', 'Select Story', 'Parse Selection', 'Save Job', 'Run Now (CLI)', 'Music - Pick Style', 'Music - Generate', 'Save Music']
