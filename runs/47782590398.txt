@@ -1,7 +1,0 @@
-Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
-08:40
-Dec 07 08:38:47 srv2107298 bash[2638134]: [08:38:47] 5HU episode Nº56 (extra slot, silent=1, look=a)
-Dec 07 08:39:10 srv2107298 bash[259859]: props ok channel=5hu scenes=5 btc=None change=None
-Dec 07 08:40:49 srv2107298 bash[2638134]: [08:40:49] OK 5hu_video_1796632671949.mp4
-Dec 07 08:40:49 srv2107298 bash[2638134]: [08:40:49] HELD (hold_5hu): 5hu_video_1796632671949.mp4 rendered, not posted
-{"at": "2026-12-07T08:38:48Z", "job": "1796632671949", "episode": 56, "pool": 10, "cands": 15, "rejected": [{"n": 2, "kind": "logo", "text": "lots", "shows": "I.AM.GIA crest logo on pink fabric"}, {"n": 5, "kind": "collage", "text": "none", "shows": "split cozy bed versus party metallic dress duality"}, {"n": 13, "kind": "product", "text": "lots", "shows": "iamgia logo hoodie close up black white"
