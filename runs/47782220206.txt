@@ -1,0 +1,11 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+status success
+covered NOT found
+Emily Dawn Long 20
+niche swap 0
+fallback: 0
+seenT5hu ['GUESS Jeans and I.AM.GIA Team up for the Holidays With Barbara Palvin']
+/root/shared/5hu_strategy.json
+/root/shared/5hu_reviews.json
+/root/shared/5hu_growth_log.json
+/root/shared/5hu_tt_health.json
