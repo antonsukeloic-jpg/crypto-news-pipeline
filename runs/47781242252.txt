@@ -1,0 +1,34 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured (last 5)
+51 1796538167792 main b None None | New York Eveningwear Lands Echo Park | CFDA runner-up just opened in Echo Park.
+52 1796552581587 extra a None None | Miami's underground menswear, explained | Three names Miami is whispering about.
+53 1796574191405 main a None None | The designer merging two coasts | CFDA runner-up just opened in Echo Park.
+54 1796592152476 extra b None None | Veronica Etro's quietest move yet | Ex-Etro creative director just quit her name.
+55 1796624569799 main b None None | Echo Park's New Fashion Address | CFDA runner-up broke A24's website.
+== executions since 12-06 08:00 UTC
+('FiveHuFashion001', 'success', 4)
+('FiveHuGrowth0001', 'success', 1)
+('SocialPublish001', 'success', 6)
+== watcher
+Dec 06 10:23:01 srv2107298 bash[2638134]: [10:23:01] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":456244724,"error":""},{"network":"facebook","ok":true,"plannerUrl":"","id":456244725,"error":""}]}
+Dec 06 16:23:11 srv2107298 bash[2638134]: [16:23:11] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":456559873,"error":""},{"network":"instagram","ok":true,"plannerUrl":"","id":456559872,"error":""},{"network":"youtube","ok":true,"plannerUrl":"","id":456559874,"error":""},{"network":"facebook","ok":true,"plannerUrl":"","id":456559871,"error":""}]}
+Dec 06 16:23:22 srv2107298 bash[2638134]: [16:23:22] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"plannerUrl":"","id":456560043,"error":""}]}
+Dec 06 21:22:32 srv2107298 bash[2638134]: [21:22:32] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":456861914,"error":""},{"network":"facebook","ok":true,"plannerUrl":"","id":456861916,"error":""}]}
+Dec 07 06:22:49 srv2107298 bash[2638134]: [06:22:49] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":457258051,"error":""},{"network":"instagram","ok":true,"plannerUrl":"","id":457258049,"error":""},{"network":"youtube","ok":true,"plannerUrl":"","id":457258050,"error":""},{"network":"facebook","ok":true,"plannerUrl":"","id":457258048,"error":""}]}
+Dec 07 06:22:59 srv2107298 bash[2638134]: [06:22:59] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"plannerUrl":"","id":457258161,"error":""}]}
+== health
+{"lastRestrictedAt":"2026-11-25T09:53:00Z","carefulDays":14}
+
+{"carefulSince":"2026-12-02T08:33:28Z","carefulDays":7,"why":"12-01: Nº31 and Nº34 public but 0 plays, Nº32 83; 6 TikTok posts/day on an 11-day-old auto-posting account"}
+
+== growth log last
+{"at": "2026-12-07T04:40:39.036Z", "judged": 44, "data": {"instagram": 35, "tiktok": 65, "youtube": 43, "facebook": 55}, "baseline": {"posts": 44, "igSkip": 79.5, "igWatchPct": 17.02, "igEngPer1k": 0, "ttViews": 221, "ytViewSec": 2.211983425414365, "fbWatchSec": 2.036}, "reviewed": ["N\u00ba43 better", "N\u00ba44 better", "N\u00ba45 average", "N\u00ba46 average"], "lessons": 8, "observations": ["Eps 43 and 44 both achieved igSkip 69.9% \u2014 the third and fourth posts ever to clear the 70% barrier \u2014 both used a recognisable proper noun (Dior; Kaia Gerber) + concrete verb + specific place or object, reinforcing the hook rule with the strongest two-episode cluster to date.", "Ep45 (Vuscich\u00e8, material-transformation hook) returned TikTok views 242 above baseline 221 and igSkip 66.7% well below baseline, but Instagram views were only 6 from reach 6 \u2014 a probable Instagram dist
+== strategy
+{'story_focus': 'Prefer designer stories where one specific bizarre or unmissable physical action can anchor the hook — e.g. unexpected m', 'hook_notes': 'Open with a recognisable brand name OR celebrity/cultural figure + a concrete verb + a specific object or place in one s', 'caption_notes': '', 'words_min': 22, 'words_max': 26, 'carousel': True, 'tiktok_carousel': 'ab', 'updated': '2026-12-07T04:40:39.036Z', 'recent': '[{\'title\': "Ghana\'s Sneaker Drop You\'ll Miss", \'known\': False, \'type\': \'piece\'}, {\'title\': \'New York Eveningwear Lands E'}
+== flags
+hero_5hu
+== director last 4
+{"at": "2026-12-06T10:21:04Z", "job": "1796552434919", "episode": 52, "pool": 11, "cands": 15, "rejected": [{"n": 2, "kind": "collage", "text": "none", "shows": "two models on bouncy castle editorial"}, {"n": 3, "kind": "product", "text": "lots", "shows": "Don Levi tequila bottle in tree"}, {"n": 4,
+{"at": "2026-12-06T16:21:04Z", "job": "1796574038940", "episode": 53, "pool": 11, "cands": 16, "rejected": [{"n": 6, "kind": "logo", "text": "none", "shows": "Emily Dawn Long circular monogram logo black"}, {"n": 8, "kind": "portrait", "text": "none", "shows": "Black and white portrait Emily Dawn Lo
+{"at": "2026-12-06T21:20:55Z", "job": "1796592033971", "episode": 54, "pool": 4, "cands": 8, "rejected": [{"n": 2, "kind": "collage", "text": "none", "shows": "three street style looks fur coat trench tracksuit"}], "changes": [{"scene": 1, "from": "5hu_img_1796592033971_1.png", "to": "5hu_pool_17965
+{"at": "2026-12-07T06:21:06Z", "job": "1796624439010", "episode": 55, "pool": 9, "cands": 14, "rejected": [{"n": 1, "kind": "product", "text": "lots", "shows": "Two green A24 Emily Dawn Long woven labels"}, {"n": 3, "kind": "poster", "text": "lots", "shows": "Emily Dawn Long on Highsnobiety magazine
