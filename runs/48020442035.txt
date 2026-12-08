@@ -1,0 +1,6 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+MainPID=2638134
+ActiveEnterTimestamp=Wed 2026-12-02 08:33:28 UTC
+1
+ExecStart=/bin/bash /root/crypto-news-pipeline/engine/watch_vps.sh
+Tue Dec  8 08:31:55 UTC 2026
