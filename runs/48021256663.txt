@@ -1,0 +1,17 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+08:37:03
+/root/shared/assets/5hu_voice_1796719005511.mp3
+/root/shared/assets/5hu_music_1796719005511.mp3
+de
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+[runner:js] (node:52) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Registered runner "JS Task Runner" (abpnZV30i7Y7RNe50O7Sz) 
+
+Dec 08 08:32:27 srv2107298 systemd[1]: cnf-watcher.service: Deactivated successfully.
+Dec 08 08:32:27 srv2107298 systemd[1]: Stopped cnf-watcher.service - CryptoNewsFactory render watcher.
+Dec 08 08:32:27 srv2107298 systemd[1]: cnf-watcher.service: Consumed 2h 28min 8.764s CPU time, 3.2G memory peak, 0B memory swap peak.
+Dec 08 08:32:27 srv2107298 systemd[1]: Started cnf-watcher.service - CryptoNewsFactory render watcher.
+Dec 08 08:32:27 srv2107298 bash[619803]: [08:32:27] watcher started, watching /root/shared/jobs
+active
