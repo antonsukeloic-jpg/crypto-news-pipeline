@@ -269,7 +269,7 @@ msg["content"] = (
     "- voiceover: 22-28 words. HARD LIMIT: count the words before answering; if more than 30, rewrite shorter. 5 short sentences, one per scene (at most ONE \"...\" pause in the whole voiceover - viewers leave in the first 2 seconds, so no slow build-up).\n"
     "- THE FIRST 2 SECONDS DECIDE EVERYTHING. Sentence 1 is the HOOK: max 7 words, and it IS the single most surprising, concrete, visual fact of the story, said straight away - the thing that makes a scroller stop (like “She made a dress out of seatbelts.” or “A ¥1,000,000 dress. Instant noodles for dinner.”). "
     "NEVER open with scene-setting (a city, a season, “X grew something rare”), a vague “What if…” question, a brand intro, or “Remember this name”. Must be FRESH every time - do not reuse any of these recent openings or their pattern:\n{{ $('Combine Feeds').first().json.recentHooks }}\n"
-    "- KNOWN-NAME DOOR (12-05, our numbers: stories with a famous name got ~2x the YouTube views of unknown names): when the article gives this niche designer or piece a FAMOUS CONNECTION - a celebrity wore it, the designer came from a big house, a collab or prize with a known name - put that famous name inside sentence 1 and the scene 1 on_screen_text (e.g. “Rihanna wore this Lagos label's corset.”, “Ex-Margiela designer now sews with seaweed.”). The video stays about the niche designer; never invent a connection the article doesn't state.\n"
+    "- KNOWN-NAME DOOR (12-05, our numbers: stories with a famous name got ~2x the YouTube views of unknown names): when the article gives this niche designer or piece a FAMOUS CONNECTION - a celebrity wore it, the designer came from a big house, a collab or prize with a known name - put that famous name inside sentence 1 and the scene 1 on_screen_text (e.g. “Rihanna wore this Lagos label's corset.”, “Ex-Margiela designer now sews with seaweed.”). The video stays about the niche designer; never invent a connection the article doesn't state. Write that famous name, exactly as in sentence 1, in \"known_name\" (empty string when the article states no famous connection).\n"
     "Say WHERE the label is from when the article says it (not in sentence 1). "
     "The LAST sentence is a short two-option question to the viewer about the piece, like “Wear it... or pass?” or “Genius or too much?” - the same question goes in end_question (max 5 words, two options joined by “or”). The channel sign-off is added after it automatically.\n"
     "- NEVER say the channel name 5HU anywhere in the voiceover or vo_segment - the sign-off \"Follow 5HU. We find them first.\" is added automatically at the very end.\n"
@@ -296,7 +296,7 @@ msg["content"] = (
     "- No readable text, numbers or watermarks. No phone/computer screens with UI.\n"
     "- Each scene a clearly different shot and setting. Vertical 9:16, subject lower-middle, calmer space in the top third.\n\n"
     "SCHEMA\n"
-    "{\"meta\":{\"title\":\"...\"},\"hook\":\"...\",\"end_question\":\"Wear it or pass?\",\"hashtags\":[\"#...\"],\"voiceover\":\"...\","
+    "{\"meta\":{\"title\":\"...\"},\"hook\":\"...\",\"known_name\":\"\",\"end_question\":\"Wear it or pass?\",\"hashtags\":[\"#...\"],\"voiceover\":\"...\","
     "\"scenes\":[{\"id\":1,\"vo_segment\":\"...\",\"on_screen_text\":\"...\",\"visual\":{\"query\":\"...\"},\"center\":{\"type\":\"none\"},\"duration_sec\":8},"
     "{\"id\":2,\"vo_segment\":\"...\",\"on_screen_text\":\"...\",\"visual\":{\"query\":\"...\"},\"center\":{\"type\":\"none\"},\"duration_sec\":7}]}\n\n"
     "ARTICLE\n" + article_expr)
@@ -695,6 +695,14 @@ const _fixOst = (txt) => { try {
   const weak = tw.length <= 2 || generic || capsOnly;
   const hw = hook.split(/\s+/).filter(Boolean).length;
   if (weak && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+  // 12-08: KNOWN-NAME DOOR on screen too. Nº54 said "Ex-Etro…" but showed "LEFT THE FAMILY NAME BEHIND"; our known-name posts
+  // (Dior Dublin 485 YT views; IG skip 69.9 % on Dior + Kaia Gerber) win, so the famous name must be visible to muted viewers.
+  const kn = String(d.known_name || '').trim(); const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (kn.length >= 2 && kn.split(/\s+/).length <= 4 && !fold(t).includes(fold(kn))) {
+    if (fold(hook).includes(fold(kn)) && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+    const up = t && t === t.toUpperCase(); const nt = ((up ? kn.toUpperCase() : kn) + '. ' + t).trim();
+    if (t && nt.split(/\s+/).length <= 9) { s1._ost_was = t; s1.on_screen_text = nt; return JSON.stringify(d); }
+  }
   return txt; } catch (e) { return txt; } };
 const it0 = $input.first().json;
 const raw = _fixOst(((it0.content || [])[0] || {}).text || '');
@@ -726,6 +734,14 @@ const _fixOst = (txt) => { try {
   const weak = tw.length <= 2 || generic || capsOnly;
   const hw = hook.split(/\s+/).filter(Boolean).length;
   if (weak && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+  // 12-08: KNOWN-NAME DOOR on screen too. Nº54 said "Ex-Etro…" but showed "LEFT THE FAMILY NAME BEHIND"; our known-name posts
+  // (Dior Dublin 485 YT views; IG skip 69.9 % on Dior + Kaia Gerber) win, so the famous name must be visible to muted viewers.
+  const kn = String(d.known_name || '').trim(); const fold = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (kn.length >= 2 && kn.split(/\s+/).length <= 4 && !fold(t).includes(fold(kn))) {
+    if (fold(hook).includes(fold(kn)) && hw >= 3 && hw <= 8) { s1._ost_was = t; s1.on_screen_text = hook; return JSON.stringify(d); }
+    const up = t && t === t.toUpperCase(); const nt = ((up ? kn.toUpperCase() : kn) + '. ' + t).trim();
+    if (t && nt.split(/\s+/).length <= 9) { s1._ost_was = t; s1.on_screen_text = nt; return JSON.stringify(d); }
+  }
   return txt; } catch (e) { return txt; } };
 const orig = $('Length Check').first().json;
 const it = $input.first().json || {};
