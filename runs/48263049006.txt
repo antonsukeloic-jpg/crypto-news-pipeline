@@ -1,5 +1,0 @@
-Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
-stop end_turn out_tokens 676 starts_with_brace True
-{"meta":{"title":"yushokobayashi turned mermaid tears into a Tokyo défilé"},"hook":"Tokyo just built a dress from mermaid tears.","known_name":"","end_question":"Wear it or pass?","hashtags":["#yushokobayashi","#tokyofashion","#rakutenfashionweek","#emergingde
-Dec 09 08:41:50 srv2107298 bash[947871]: [08:41:50] OK 5hu_video_1796805576871.mp4
-Dec 09 08:41:50 srv2107298 bash[947871]: [08:41:50] HELD (hold_5hu): 5hu_video_1796805576871.mp4 rendered, not posted
