@@ -1,0 +1,14 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+stop max_tokens usage 1024
+2929
+s ✓
+
+No famous connection in article → known_name = ""
+
+Photos:
+- Scene 1 (the piece): photo 7 or 8 (Velardi Returns collection shots, 2026) — garment on body
+- Scene 2 or 3 (designer): photo 3 or 4 (Ian Velardi portrait/street shots) — actually photo 3 is "Ian Velardi Hits the Streets for Park & Bond" which likely shows him. Photo 4 "Ian Velardi Launches at Barneys" also likely shows him.
+- Logo scene: entity for Velardi
+
+Scene assignments:
+- Scene 1: photo 8 (most dramatic garment shot, 2240x2
