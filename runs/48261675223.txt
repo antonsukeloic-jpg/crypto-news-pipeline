@@ -1,0 +1,19 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+8 {}
+9 ['38']
+10 {}
+11 {}
+12 {}
+13 {'version': 1, 'establishedAt': 1796746800052, 'source': '39', 'triggerNode': '40', 'redaction': '41'}
+14 info
+15 SyntaxError
+16 {}
+17 WrappedExecutionError
+18 Unexpected end of JSON input [line 20]
+19 WrappedExecutionError: Unexpected end of JSON input [line 20]
+    at throwExecutionError (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Code/throw-execution-error.ts:11:9)
+    at JsTaskRunnerSandbox.runCodeAllItems (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++ho
+20 ['42']
+21 ['43']
+22 ['44']
+23 ['45']
