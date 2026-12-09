@@ -1,0 +1,33 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== featured (last 5)
+58 extra b silent designer niche | Inanda designer Muzi Mlambo wins top international award at Seychelles | Muzi Mlambo won Best International Designer — untrained.
+59 main a  piece known | Palace and Carhartt WIP Drop a Heavyweight FW26 Collaboration | Palace reworked Carhartt's Chore Coat.
+60 extra b silent list niche | Fashion Trust Arabia 2026: Winners and Stars in Doha | Three names Doha is whispering about.
+61 extra b  designer niche | David Tlale Takes South African Luxury from Runway to Retail | David Tlale studded denim with antique-gold coins.
+62 main a  designer niche | GOLF WANG and the NFL Debut New Capsule Collection | GOLF WANG just dressed five NFL teams.
+== executions since 12-08 08:40 UTC
+('FiveHuFashion001', 'error', 1)
+('FiveHuFashion001', 'success', 3)
+('FiveHuGrowth0001', 'success', 1)
+('SocialPublish001', 'success', 4)
+FAIL (953, 'FiveHuFashion001', 'error', '2026-12-08 16:20:00.129')
+exec 939 known_name [''] 
+exec 953 known_name [] 
+exec 964 known_name [''] 
+exec 985 known_name ['Tyler, The Creator'] ost_fixed
+== watcher
+Dec 08 10:22:30 srv2107298 bash[619803]: [10:22:30] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":459098736,"error":""},{"network":"facebook","ok":true,"pla
+Dec 08 21:22:54 srv2107298 bash[619803]: [21:22:54] publish response: {"ok":true,"posts":[{"network":"youtube","ok":true,"plannerUrl":"","id":459954384,"error":""},{"network":"facebook","ok":true,"pla
+Dec 09 06:23:23 srv2107298 bash[947871]: [06:23:23] publish response: {"ok":true,"posts":[{"network":"tiktok","ok":true,"plannerUrl":"","id":460378101,"error":""},{"network":"instagram","ok":true,"pla
+Dec 09 06:23:34 srv2107298 bash[947871]: [06:23:34] carousel publish response: {"ok":true,"posts":[{"network":"facebook","ok":true,"plannerUrl":"","id":460378203,"error":""}]}
+active
+== health
+{"lastRestrictedAt":"2026-11-25T09:53:00Z","carefulDays":14}
+
+{"carefulSince":"2026-12-02T08:33:28Z","carefulDays":7,"why":"12-01: Nº31 and Nº34 public but 0 plays, Nº32 83; 6 TikTok posts/day on an 11-day-old auto-posting account"}
+
+== growth
+{"at": "2026-12-09T04:40:44.848Z", "judged": 52, "data": {"instagram": 38, "tiktok": 67, "youtube": 51, "facebook": 62}, "baseline": {"posts": 52, "igSkip": 77.4, "igWatchPct": 17.18, "igEngPer1k": 0, "ttViews": 225, "ytViewSec": 1.9908272727272724, "fbWatchSec": 2.097}, "reviewed": ["N\u00ba51 better", "N\u00ba52 average", "N\u00ba53 worse", "N\u00ba54 average"], "lessons": 8, "observations": ["Ep51 igSkip 65.3% is the second-best main-slot figure in recent episodes, confirming that a credential + event + place hook pattern works even without a celebrity name.", "Ep53 is the first post to rec
+== flags
+hero_5hu
+Wed Dec  9 08:30:56 UTC 2026
