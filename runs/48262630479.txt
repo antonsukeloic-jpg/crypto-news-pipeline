@@ -1,0 +1,8 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+telegram http 302
+082c536 5HU: script node maxTokens 3000 + closing 'JSON only' rule (12-08 18:20 slot lost: the model wrote planning notes and hit the default 1,024-token cap before any JSON)
+update exit 0
+OK -> /root/shared/wf_5hu.json: 46 nodes, id=FiveHuFashion001
+Error tracking disabled because this release is older than 6 weeks.
+FIVEHU_UPDATED FiveHuFashion001
+Error tracking disabled because this release is older than 6 weeks.

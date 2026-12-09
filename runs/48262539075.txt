@@ -1,5 +1,0 @@
-Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
-{"carefulSince": "2026-12-02T08:33:28Z", "carefulDays": 14, "why": "12-01: Nº31 and Nº34 public but 0 plays, Nº32 83; 6 TikTok posts/day on an 11-day-old auto-posting account", "renewed": "2026-12-09: kept to 12-16 08:33 UTC. Under careful mode TikTok recovered from 0-83 to 193-242 plays and held; 4/day + slideshows risked 0-play suppression again before the 12-11 verdict."}
-{"lastRestrictedAt": "2026-11-25T09:53:00Z", "carefulDays": 21, "why": "2026-12-09: kept to 12-16 09:53 UTC so IG carousels stay off: press-photo carousels risk the originality rule (research 12-07, backlog 0f). Reels unchanged."}
-igCautious now True
-ttCareful now True
