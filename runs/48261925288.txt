@@ -1,0 +1,9 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+== Message a model 251
+{"main": [[{"json": {"model": "...", "id": "...", "type": "...", "role": "...", "content": "...", "container": null, "stop_reason": "...", "stop_sequence": null, "stop_details": null, "usage": "...", "diagnostics": null}, "pairedItem": {"item": 0}}]]}
+== Length Check 335
+{"main": [[{"json": {"model": "...", "id": "...", "type": "...", "role": "...", "content": "...", "container": null, "stop_reason": "...", "stop_sequence": null, "stop_details": null, "usage": "...", "diagnostics": null, "_words": 0, "_maxWords": 28, "_hook": "...", "_weakHook": true, "_tooLong": "..."}, "pairedItem": {"item": 0}}]]}
+== Shorten Script 251
+{"main": [[{"json": {"model": "...", "id": "...", "type": "...", "role": "...", "content": "...", "container": null, "stop_reason": "...", "stop_sequence": null, "stop_details": null, "usage": "...", "diagnostics": null}, "pairedItem": {"item": 0}}]]}
+== Pick Script 356
+{"main": [[{"json": {"model": "...", "id": "...", "type": "...", "role": "...", "content": "...", "container": null, "stop_reason": "...", "stop_sequence": null, "stop_details": null, "usage": "...", "diagnostics": null, "_words": 0, "_maxWords": 28, "_hook": "...", "_weakHook": true, "_tooLong": "...", "_shortened": "..."}, "pairedItem": {"item": 0}}]]}
