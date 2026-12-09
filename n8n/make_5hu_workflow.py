@@ -675,6 +675,18 @@ for _n in w["nodes"]:
     if _n["name"] in ("Select Story", "Message a model", "Perplexity Photos", "Image - Request", "Image - Get", "Music - Generate"):
         _n.update({"retryOnFail": True, "maxTries": 3, "waitBetweenTries": 3000})
 
+# ---- 12-09: the 12-08 18:20 slot was lost. The script model wrote planning notes ("Let me count voiceover words
+# carefully...") and hit the node's default 1,024-token cap before any JSON; the editor then refused the notes.
+# -> room to finish (3,000 tokens) + a closing format rule at the very end of the prompt.
+by_name["Message a model"]["parameters"].setdefault("options", {})["maxTokens"] = 3000
+_n_fmt = 0
+for _m in by_name["Message a model"]["parameters"]["messages"]["values"]:
+    if "\n\nARTICLE\n{{" in _m.get("content", "") and "REPLY FORMAT:" not in _m["content"]:
+        _m["content"] += ("\n\nREPLY FORMAT: reply with the JSON object only. No notes, no plan, no word counts and no analysis "
+                          "before or after it: your reply starts with { and ends with }.")
+        _n_fmt += 1
+assert _n_fmt == 1, _n_fmt
+
 # ---- length guard (2026-11-25 test: the model ignored the word limit -> 36 words = a 23 s video).
 # Per-sentence caps in the prompt, then code counts the voiceover words; over the hard limit -> one
 # "Shorten Script" pass (same JSON, tighter sentences). If that pass fails, the original script is used.
