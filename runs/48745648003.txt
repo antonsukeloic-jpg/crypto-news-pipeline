@@ -1,0 +1,29 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+fetch ig 200 42
+fetch tt 200 71
+fetch yt 200 61
+fetch fb 200 70
+POSTS 55 eps 16 - 70 per day {'11-27': 4, '11-28': 4, '11-29': 3, '11-30': 4, '12-01': 4, '12-02': 4, '12-03': 4, '12-04': 4, '12-05': 4, '12-06': 4, '12-07': 4, '12-08': 3, '12-09': 4, '12-10': 4, '12-11': 1}
+METRIC tt all (220, 35) w1 (218, 23) w2 (227.0, 12) best (247, 28, "Miami's Ring-Ready Jordan 5")
+METRIC ig_reach all (41, 27) w1 (86.5, 14) w2 (9, 13) best (159, 33, 'The Label Behind The Hoodie')
+METRIC ig_views all (41, 27) w1 (90.5, 14) w2 (12, 13) best (167, 33, 'The Label Behind The Hoodie')
+METRIC ig_skip all (75.0, 27) w1 (78.2, 14) w2 (75.0, 13) best (60.0, 62)
+METRIC yt all (57.0, 47) w1 (93.0, 27) w2 (45.5, 20) best (494.0, 43, 'Dublin Changes Everything For Dior')
+METRIC yt_avg all (1.9, 47) w1 (2.0, 27) w2 (1.6, 20) best (9.022060439560438, 18, 'The hoodie Sofia actually wore')
+METRIC fb all (188.5, 54) w1 (192, 27) w2 (135, 27) best (256, 42, "Iceland's First Shoe, Explained")
+TT under 100: [(31, 1), (32, 84), (34, 2), (35, 1), (36, 65), (39, 33), (41, 83)]
+IG reach by day: [(41, '12-03', 121), (43, '12-04', 130), (45, '12-04', 7), (47, '12-05', 14), (49, '12-05', 49), (51, '12-06', 106), (53, '12-06', 3), (55, '12-07', 4), (57, '12-07', 8), (59, '12-08', 4), (62, '12-09', 10), (64, '12-09', 4), (66, '12-10', 9), (68, '12-10', 41)]
+YT top5: [(494.0, 43, 'Dublin Changes Everything For Dior'), (252.0, 28, "Miami's Ring-Ready Jordan 5"), (208.0, 34, 'Italy Meets Savile Row Energy'), (200.0, 27, 'Zara x kolor: The Full Story'), (182.0, 24, "London's Ice Rink Obsession, Explai")]
+IG shares/saves/follows (test): 1 4 0
+TT likes/shares (test): 56 0 tt posts incl carousels 44
+YT subs gained (test): 0 all-time in window 0 best ever in window (889.0, 'Sevali, La Maskarade & Simon Carle — Next Names in Fashion #')
+SPLIT cta {'False': {'n': 28, 'tt': 215.5, 'yt': 63.0, 'igSkip': 77.4, 'igReach': 74.5}, 'True': {'n': 27, 'tt': 223, 'yt': 53.0, 'igSkip': 75.0, 'igReach': 30}}
+SPLIT silent {'False': {'n': 42, 'tt': 220.0, 'yt': 51.5, 'igSkip': 75.0, 'igReach': 41}, 'True': {'n': 13, 'tt': 223, 'yt': 64.0, 'igSkip': None, 'igReach': None}}
+SPLIT slot {'main': {'n': 28, 'tt': 218, 'yt': 61.0, 'igSkip': 75.0, 'igReach': 41}, 'extra': {'n': 27, 'tt': 224.5, 'yt': 53.5, 'igSkip': None, 'igReach': None}}
+SPLIT type {'?': {'n': 1, 'tt': 205, 'yt': 125.0, 'igSkip': 73.4, 'igReach': 79}, 'designer': {'n': 29, 'tt': 221, 'yt': 49.0, 'igSkip': 77.4, 'igReach': 70}, 'piece': {'n': 20, 'tt': 217.5, 'yt': 71.5, 'igSkip': 75.0, 'igReach': 37.0}, 'list': {'n': 5, 'tt': 233, 'yt': 43.5, 'igSkip': 76.9, 'igReach': 14}}
+SPLIT known {'False': {'n': 51, 'tt': 221, 'yt': 57.0, 'igSkip': 77.2, 'igReach': 41.5}, 'True': {'n': 4, 'tt': 201.5, 'yt': 134.5, 'igSkip': 75.0, 'igReach': 9}}
+SPLIT look {'a': {'n': 31, 'tt': 218, 'yt': 68.5, 'igSkip': 74.8, 'igReach': 45.5}, 'b': {'n': 24, 'tt': 223.0, 'yt': 53.0, 'igSkip': 78.9, 'igReach': 33}}
+FOLLOW instagram 400 None
+FOLLOW tiktok 400 None
+FOLLOW youtube 400 None
+ls: cannot access '/root/.config/5hu/.mc.json': No such file or directory
