@@ -1,0 +1,4 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+TG_TOKEN
+TG_CHAT
+ok True webhook_host ['n8n.visualforma.cloud'] pending 0 last_error None
