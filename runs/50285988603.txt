@@ -1,0 +1,28 @@
+Warning: Permanently added '76.13.251.134' (ED25519) to the list of known hosts.
+FLAGS:
+5hu_wf_id
+autopost_5hu
+hero_5hu
+quiet_5hu
+JOBS:
+TG:
+302
+WF:
+Error tracking disabled because this release is older than 6 weeks.
+tOGl1tIRFxUJZJKA|Crypto Video Pipeline
+LtNewsPipeLine01|LT News Pipeline
+VikopsAdPipeln01|Vikops Ad Pipeline
+FiveHuFashion001|5HU Fashion News
+SocialPublish001|Social Publish (Metricool)
+FiveHuGrowth0001|5HU Growth Agent
+FiveHuPostChk01|5HU Post Check
+ACTIVE:
+Error tracking disabled because this release is older than 6 weeks.
+tOGl1tIRFxUJZJKA|Crypto Video Pipeline
+LtNewsPipeLine01|LT News Pipeline
+VikopsAdPipeln01|Vikops Ad Pipeline
+FiveHuFashion001|5HU Fashion News
+SocialPublish001|Social Publish (Metricool)
+FiveHuGrowth0001|5HU Growth Agent
+FiveHuPostChk01|5HU Post Check
+Fri Dec 18 11:29:45 UTC 2026
